@@ -8,7 +8,7 @@ Chế độ gpu chỉ nhận việc khi đang trong gpu_window và còn đủ th
 """
 import argparse, datetime as dt, shutil, threading, time, traceback
 from pathlib import Path
-from common import TASK_TYPES, Api, load_config, log, safe_name
+from common import TASK_TYPES, Api, load_config, log, safe_name, validate_task
 from handlers import HANDLERS, NonRetryable
 
 
@@ -49,6 +49,9 @@ def run_task(api, cfg, job):
     hb = Heartbeat(api, task["id"], max(10, job.get("lease_seconds", 300) // 3)); hb.start()
     t0 = time.time()
     try:
+        errs = validate_task({"id": "t", "type": task["type"], "params": task.get("params")}, set(), full=False)
+        if errs:  # tham số đi thẳng vào filter ffmpeg/workflow → không tin web
+            raise NonRetryable("; ".join(errs))
         files = []
         for f in task.get("inputs", []):
             name = safe_name(f["name"])

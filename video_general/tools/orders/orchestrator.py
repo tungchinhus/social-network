@@ -11,6 +11,7 @@ import argparse, json, time
 from common import TASK_TYPES, Api, extract_json, find_cycle, load_config, log, run_claude, untrusted, validate_task
 
 ACTIONS = {"plan", "retry", "cancel_task", "ready_for_review", "ask_owner", "reject_order"}
+TEXT_KEY = {"ready_for_review": "summary", "ask_owner": "question", "reject_order": "reason"}
 
 
 def system_prompt(cfg):
@@ -58,7 +59,8 @@ def user_prompt(job):
     # tên file, lỗi việc, tham số đều có thể mang chữ của khách → cũng nằm trong thẻ dữ liệu
     return f"""Sự kiện: {event['type']}
 {untrusted('su_kien', detail)}
-Đơn: id={order['id']} loại={order.get('kind')} hạn={order.get('deadline', 'không ghi')}
+Đơn: id={order['id']}
+{untrusted('loai_va_han', f"loại={order.get('kind')} hạn={order.get('deadline', 'không ghi')}")}
 File khách gửi:
 {untrusted('ten_file', attach or '- (không có)')}
 {untrusted('yeu_cau', order.get('brief', ''))}
@@ -75,7 +77,7 @@ def check_actions(data, existing_ids):
     errs, clean = [], []
     for a in acts:
         kind = a.get("action") if isinstance(a, dict) else None
-        if kind not in ACTIONS:
+        if not isinstance(kind, str) or kind not in ACTIONS:
             errs.append(f"hành động không cho phép: {kind!r}"); continue
         if kind == "plan":
             new = a.get("tasks")
@@ -84,7 +86,8 @@ def check_actions(data, existing_ids):
             ids = {t.get("id") for t in new if isinstance(t.get("id"), str)}
             if len(ids) != len(new):
                 errs.append("id việc thiếu hoặc trùng trong plan")
-            clash = ids & set(existing_ids)
+            planned = {t.get("id") for c in clean if c.get("action") == "plan" for t in c["tasks"]}
+            clash = ids & (set(existing_ids) | planned)
             if clash:
                 errs.append(f"id đã tồn tại: {sorted(clash)}")
             # cho phép phụ thuộc vào việc cũ
@@ -93,15 +96,16 @@ def check_actions(data, existing_ids):
                 task_errs = [f"vòng phụ thuộc ở việc {find_cycle(new)!r}"]
             errs += task_errs
         elif kind in ("retry", "cancel_task"):
-            if a.get("task_id") not in existing_ids:
+            known = isinstance(a.get("task_id"), str) and a["task_id"] in existing_ids
+            if not known:
                 errs.append(f"{kind}: task_id lạ {a.get('task_id')!r}")
-            if kind == "retry" and a.get("params") and a.get("task_id") in existing_ids:
+            if kind == "retry" and a.get("params") is not None and known:
                 errs += validate_task({"id": a["task_id"], "type": existing_ids[a["task_id"]],
                                        "params": a["params"]}, set(), full=False)
         else:
-            text = a.get("summary") or a.get("question") or a.get("reason")
-            if not isinstance(text, str) or not text.strip():
-                errs.append(f"{kind}: thiếu nội dung")
+            key = TEXT_KEY[kind]  # web đọc đúng khoá này
+            if not isinstance(a.get(key), str) or not a[key].strip():
+                errs.append(f"{kind}: thiếu {key!r}")
             else:
                 a = {**a, **{k: v[:2000] for k, v in a.items() if isinstance(v, str)}}
         clean.append(a)
@@ -118,7 +122,7 @@ def handle(api, cfg, job):
         try:
             data = extract_json(text)
             acts, errs = check_actions(data, existing)
-        except ValueError as e:
+        except Exception as e:  # câu trả lời sai dạng không được làm sự kiện quay vòng mãi trong hàng đợi
             acts, errs = None, [str(e)]
         if not errs:
             api.call("POST", f"/api/orchestrator/{ev['id']}/result", {"actions": acts, "note": str(data.get("note", ""))[:2000]})

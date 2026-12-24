@@ -45,7 +45,7 @@ def _check_shots(data):
     if not isinstance(shots, list) or not shots:
         raise RuntimeError("prompts JSON thiếu shots")
     for s in shots:
-        if not (isinstance(s, dict) and re.fullmatch(r"[A-Za-z0-9_-]{1,32}", str(s.get("id")))
+        if not (isinstance(s, dict) and isinstance(s.get("id"), str) and re.fullmatch(r"[A-Za-z0-9_-]{1,32}", s["id"])
                 and isinstance(s.get("keyframe"), str)):
             raise RuntimeError(f"shot không hợp lệ: {str(s)[:120]}")
 

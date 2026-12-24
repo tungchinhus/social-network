@@ -4,7 +4,7 @@ common.py — Phần dùng chung của hệ thống đơn hàng: cấu hình, g�
 Cấu hình đọc từ tools/orders/config.json (chép từ config.example.json) và biến môi trường:
   ORDERS_WEB_URL, ORDERS_TOKEN, ORDERS_MACHINE (host|laptop)
 """
-import json, os, re, shutil, subprocess, tempfile, time, urllib.error, urllib.request
+import json, os, re, shutil, subprocess, tempfile, time, unicodedata, urllib.error, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -70,8 +70,12 @@ def _require_http(url):
 
 def safe_name(name):
     """Tên file/thư mục từ web hoặc khách: bỏ đường dẫn và ký tự phá được filter ffmpeg."""
-    name = str(name).replace("\\", "/").split("/")[-1]
-    return re.sub(r"[^\w. ()-]", "_", name).strip(". ") or "file"
+    name = unicodedata.normalize("NFC", str(name)).replace("\\", "/").split("/")[-1]
+    name = re.sub(r"[^\w. ()-]", "_", name).strip(". ") or "file"
+    if len(name) > 100:  # tránh vượt giới hạn đường dẫn của Windows, giữ đuôi file
+        ext = Path(name).suffix[:10]
+        name = name[:100 - len(ext)] + ext
+    return name
 
 
 # ---------------------------------------------------------------- loại việc cho phép
@@ -101,7 +105,9 @@ def validate_task(t, known_ids, full=True):
     if not isinstance(tid, str) or not tid.isidentifier() or len(tid) > 32:
         return [f"id không hợp lệ: {tid!r}"]
     deps = t.get("depends_on", [])
-    params = t.get("params") or {}
+    if t.get("params") is None:
+        t["params"] = {}
+    params = t["params"]
     if not isinstance(deps, list) or not all(isinstance(d, str) for d in deps):
         return [f"{tid}: depends_on phải là danh sách id"]
     if not isinstance(params, dict):
