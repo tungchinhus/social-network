@@ -2,7 +2,7 @@
 handlers.py — Thực thi từng loại việc. Mỗi handler nhận (cfg, task, inputs: list[Path], out_dir: Path)
 và trả về list[Path] file kết quả. Ném NonRetryable khi lỗi do cấu hình/đầu vào (thử lại vô ích).
 """
-import json, random, subprocess, sys
+import json, random, re, subprocess, sys
 from pathlib import Path
 from common import PROJECT, extract_json, run_claude, run_writer, untrusted
 
@@ -37,6 +37,17 @@ def _text_inputs(inputs, limit=60000):
         if p.suffix.lower() in (".md", ".txt", ".json", ".srt"):
             parts.append(untrusted(p.name, p.read_text(encoding="utf-8", errors="replace")[:limit]))
     return "\n".join(parts)
+
+
+def _check_shots(data):
+    """shot id được dùng làm tên file; nội dung do model viết từ dữ liệu khách nên phải kiểm tra."""
+    shots = data.get("shots")
+    if not isinstance(shots, list) or not shots:
+        raise RuntimeError("prompts JSON thiếu shots")
+    for s in shots:
+        if not (isinstance(s, dict) and isinstance(s.get("id"), str) and re.fullmatch(r"[A-Za-z0-9_-]{1,32}", s["id"])
+                and isinstance(s.get("keyframe"), str)):
+            raise RuntimeError(f"shot không hợp lệ: {str(s)[:120]}")
 
 
 # ------------------------------------------------------------------ llm (Claude viết)
@@ -79,8 +90,7 @@ def write_prompts(cfg, task, inputs, out):
             'Chỉ trả JSON: {"negative": "...", "shots": [{"id": "s01", "keyframe": "prompt ảnh khung", '
             '"motion": "prompt chuyển động cho image-to-video", "seconds": 5}]}')
     data = extract_json(run_writer(cfg, system, user, "write_prompts", json_mode=True))
-    if not isinstance(data.get("shots"), list) or not data["shots"]:
-        raise RuntimeError("prompts JSON thiếu shots")
+    _check_shots(data)
     f = out / "prompts.json"; f.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"); return [f]
 
 
@@ -97,6 +107,7 @@ def keyframe(cfg, task, inputs, out):
     host = cfg.get("comfy_host", "127.0.0.1:8188")
     _comfy_ready(host)
     pr = _prompts(inputs); p = task.get("params", {})
+    _check_shots(pr)  # prompts.json có thể là file khách gửi
     ckpt = cfg.get("keyframe_ckpt", "RealVisXL_V5.0_fp16.safetensors")
     results = []
     for shot in pr["shots"]:

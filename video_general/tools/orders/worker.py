@@ -8,7 +8,7 @@ Chế độ gpu chỉ nhận việc khi đang trong gpu_window và còn đủ th
 """
 import argparse, datetime as dt, shutil, threading, time, traceback
 from pathlib import Path
-from common import TASK_TYPES, Api, load_config, log
+from common import TASK_TYPES, Api, load_config, log, safe_name, validate_task
 from handlers import HANDLERS, NonRetryable
 
 
@@ -43,20 +43,25 @@ class Heartbeat(threading.Thread):
 
 def run_task(api, cfg, job):
     task = job["task"]
-    work = Path(cfg.get("work_dir") or (Path.home() / "orders_work")) / task["order_id"] / task["id"]
+    work = Path(cfg.get("work_dir") or (Path.home() / "orders_work")) / safe_name(task["order_id"]) / safe_name(task["id"])
     inp, out = work / "in", work / "out"
     inp.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
     hb = Heartbeat(api, task["id"], max(10, job.get("lease_seconds", 300) // 3)); hb.start()
     t0 = time.time()
     try:
+        errs = validate_task({"id": "t", "type": task["type"], "params": task.get("params")}, set(), full=False)
+        if errs:  # tham số đi thẳng vào filter ffmpeg/workflow → không tin web
+            raise NonRetryable("; ".join(errs))
         files = []
         for f in task.get("inputs", []):
-            name = Path(f["name"]).name  # chặn ../
+            name = safe_name(f["name"])
             d = inp / "attach" if f.get("source") == "attachment" else inp  # file khách gửi để riêng
             d.mkdir(exist_ok=True)
             files.append(api.get_file(f["url"], d / name))
         log(f"→ {task['type']} {task['order_id']}/{task['id']} ({len(files)} file vào)")
         results = HANDLERS[task["type"]](cfg, task, files, out)
+        if not results:  # vd. ComfyUI chạy lỗi nên không có file ra
+            raise RuntimeError("việc chạy xong nhưng không tạo ra file nào")
         names = []
         for r in results:
             up = api.call("POST", f"/api/tasks/{task['id']}/upload-url", {"filename": r.name, "size": r.stat().st_size})
@@ -109,7 +114,10 @@ def main():
             if TASK_TYPES[t["type"]]["machine"] == "gpu" and max_min is not None and TASK_TYPES[t["type"]]["minutes"] > max_min:
                 api.call("POST", f"/api/tasks/{t['id']}/release", {"reason": "không đủ thời gian trong khung GPU"})
             else:
-                run_task(api, cfg, job)
+                try:
+                    run_task(api, cfg, job)
+                except Exception as e:  # web mất kết nối lúc báo lỗi: hết lease web sẽ giao lại, worker không được chết
+                    log("lỗi khi báo kết quả:", e)
             if a.once:
                 break
             continue

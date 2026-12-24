@@ -14,9 +14,9 @@ Hai máy ở hai mạng khác nhau vẫn chạy: mọi kết nối đều từ m
 
 ## Vai của Claude
 - **Điều phối** (orchestrator): đọc đơn + trạng thái, trả JSON hành động: `plan`, `retry`, `cancel_task`, `ready_for_review`, `ask_owner`, `reject_order`.
-- **Viết** (việc `llm`): `write_article`, `write_script`, `write_prompts` — mặc định giao **Gemini** (`gemini_tasks`), Gemini lỗi/hết hạn mức thì Claude viết; Claude soát lại ở bước `ready_for_review`.
+- **Viết** (việc `llm`): `write_article`, `write_script`, `write_prompts` — mặc định do **Claude** viết (chỉ giao Gemini khi bật `gemini_tasks`, xem mục Gemini bên dưới); Claude soát lại ở bước `ready_for_review`.
 - Cả **host và laptop đều có Claude Pro**: host điều phối chính, laptop dự phòng; cả hai chạy worker `llm`.
-- Mọi lần gọi: `claude -p --tools "" --strict-mcp-config --no-session-persistence` trong thư mục trống → không shell, không đọc file, không mạng.
+- Mọi lần gọi: `claude -p --tools "" --strict-mcp-config --safe-mode --no-session-persistence --system-prompt-file <file tạm>` trong thư mục tạm → không shell, không đọc file, không mạng, không nạp CLAUDE.md/plugin/hook của máy (cần Claude Code có `--safe-mode`; đã thử với 2.1.300).
   Nội dung khách được bọc trong `<khach_hang>` và coi là dữ liệu. Kế hoạch bị script kiểm tra (loại việc, giới hạn tham số, phụ thuộc)
   trước khi gửi; máy chạy (`gpu/nhe/llm`) do bảng `TASK_TYPES` quyết định, không do Claude.
 
@@ -54,6 +54,12 @@ python tools/orders/demo_order.py --state      # xem tiến độ; bài viết n
 ```
 `ORDERS_CONFIG` chọn file cấu hình khác `config.json` (để thử mà không đụng cấu hình thật).
 
+## Test
+```
+python -m unittest discover -s tools/orders/tests -v
+```
+Không gọi Claude/Gemini/ComfyUI thật.
+
 ## API web cần làm (mọi request có `Authorization: Bearer <token máy>`, header `X-Machine`)
 | Endpoint | Gửi | Nhận |
 |---|---|---|
@@ -70,6 +76,7 @@ python tools/orders/demo_order.py --state      # xem tiến độ; bài viết n
 Đơn mới vào trạng thái `pending_approval`; chỉ khi bạn bấm duyệt (`POST /api/orders/{id}/approve`, hoặc `/decline` kèm `reason`) web mới tạo sự kiện `new_order`.
 Thông tin liên hệ của khách (tên, SĐT, email) lưu riêng trên web, **không** đưa vào `brief` gửi cho Claude/worker.
 Sự kiện web tạo ra: `new_order` (sau khi duyệt), `task_failed`, `all_tasks_done` (tuỳ chọn thêm `gpu_window_open`). Một đơn chỉ có một sự kiện được khoá tại một thời điểm.
+Link `put_url`/`url` phải là `http(s)`, có chữ ký và hạn dùng; `complete` chỉ được nhận khi việc đang `running` và mọi file trong `outputs` đã tải lên.
 Việc được giao khi mọi `depends_on` đã `done`; `inputs` = file kết quả của các việc phụ thuộc + file khách gửi.
 Trạng thái đơn: `pending_approval → new → in_progress → review` (bạn duyệt → giao) / `need_owner` / `reject_pending_owner`.
 
@@ -77,7 +84,7 @@ Trạng thái đơn: `pending_approval → new → in_progress → review` (bạ
 - Client: `tools/gemini_client.py` (chỉ thư viện chuẩn). Khoá: biến môi trường `GEMINI_API_KEY` (tạo ở aistudio.google.com).
   Chép `tools/gemini_config.example.json` → `gemini_config.json`, điền `models` theo `python tools/gemini_client.py --list-models`
   (model chính trước, dự phòng sau), đặt `rpm` thấp hơn hạn mức trong aistudio.google.com/rate-limit.
-- Bật trong `tools/orders/config.json`: `"gemini_tasks": ["write_article", "write_script", "write_prompts"]` (chọn việc nào giao Gemini),
+- **Mặc định tắt** (`"gemini_tasks": []`): nội dung đơn không được gửi sang Gemini. Muốn bật, sửa trong `tools/orders/config.json`: `"gemini_tasks": ["write_article", "write_script", "write_prompts"]` (chọn việc nào giao Gemini),
   `"gemini_fallback_claude": true` (Gemini lỗi/hết hạn mức → Claude viết). Điều phối/lập kế hoạch đơn **luôn là Claude**.
 - Client tự giãn nhịp theo `rpm`, thử lại khi 429/503, hết hạn mức ngày của một model → chuyển model kế tiếp; đếm số lần gọi ở
   `tools/.gemini_state.json`.
