@@ -5,12 +5,13 @@ mock_server.py — Máy chủ giả lập API đơn hàng để chạy thử orc
   # tạo đơn thử:
   curl -X POST localhost:8787/api/orders -H "Authorization: Bearer test" -d '{"kind":"article","brief":"..."}'
 """
-import argparse, base64, json, threading, time, uuid
+import argparse, base64, hashlib, hmac, json, secrets, threading, time, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, quote, unquote, urlsplit
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-from common import TASK_TYPES
+from common import TASK_TYPES, safe_name
 
 LOCK = threading.Lock()
 S = {"orders": {}, "events": [], "tasks": {}, "files": {}, "workers": {}}
@@ -37,8 +38,16 @@ def public_task(t):
             "depends_on": t["depends_on"], "error": t.get("error")}
 
 
-def file_url(key):
-    return f"{BASE}/files/{key}"
+SECRET = secrets.token_bytes(32)
+
+
+def sign(method, key):
+    return hmac.new(SECRET, f"{method} {key}".encode(), hashlib.sha256).hexdigest()
+
+
+def file_url(key, method="GET"):
+    """Link có chữ ký, chỉ đúng cho một file và một thao tác (web thật: presigned URL của S3/R2)."""
+    return f"{BASE}/files/{quote(key)}?sig={sign(method, key)}"
 
 
 def expire_leases():
@@ -77,11 +86,23 @@ class H(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length") or 0)
         return self.rfile.read(n) if n else b""
 
+    def file_key(self, method):
+        """Tên file trong link nếu chữ ký đúng; sai → trả 403."""
+        u = urlsplit(self.path)
+        key = unquote(u.path[7:])
+        if not hmac.compare_digest(parse_qs(u.query).get("sig", [""])[0].encode(), sign(method, key).encode()):
+            self.send(403, {"error": "chữ ký"}); return None
+        return key
+
     def do_GET(self):
         if self.path.startswith("/files/"):
-            key = self.path[7:]
+            key = self.file_key("GET")
+            if key is None:
+                return
             return self.send(200, raw=S["files"][key]) if key in S["files"] else self.send(404, {})
-        if self.path.startswith("/api/state") and self.authed():
+        if self.path.startswith("/api/state"):
+            if not self.authed():
+                return
             return self.send(200, {"orders": S["orders"], "tasks": [public_task(t) | {"order": t["order_id"], "outputs": t["outputs"]}
                                                                      for t in S["tasks"].values()],
                                    "events": S["events"]})
@@ -89,11 +110,15 @@ class H(BaseHTTPRequestHandler):
 
     def do_PUT(self):
         if self.path.startswith("/files/"):
-            S["files"][self.path[7:]] = self.body(); return self.send(200, {})
+            data = self.body()
+            key = self.file_key("PUT")
+            if key is not None:
+                S["files"][key] = data; self.send(200, {})
+            return
         self.send(404, {})
 
     def authed(self):
-        if self.headers.get("Authorization") != f"Bearer {TOKEN}":
+        if not hmac.compare_digest((self.headers.get("Authorization") or "").encode(), f"Bearer {TOKEN}".encode()):
             self.send(401, {"error": "token"}); return False
         return True
 
@@ -111,7 +136,9 @@ class H(BaseHTTPRequestHandler):
                 oid = "O" + uuid.uuid4().hex[:6]
                 atts = []
                 for a in data.get("attachments", []):
-                    key = f"{oid}/attach/{a['name']}"; S["files"][key] = base64.b64decode(a["content_b64"]) if "content_b64" in a else a.get("content", "").encode(); atts.append({"name": a["name"], "key": key})
+                    name = safe_name(a["name"]); key = f"{oid}/attach/{name}"
+                    S["files"][key] = base64.b64decode(a["content_b64"]) if "content_b64" in a else a.get("content", "").encode()
+                    atts.append({"name": name, "key": key})
                 S["orders"][oid] = {"id": oid, "kind": data.get("kind"), "brief": data.get("brief", ""),
                                     "status": "pending_approval", "attachments": atts, "notes": [],
                                     "contact": data.get("contact")}  # liên hệ KHÔNG gửi cho Claude/worker
@@ -201,10 +228,14 @@ class H(BaseHTTPRequestHandler):
                 if act == "heartbeat":
                     t["lease_until"] = now() + LEASE
                 elif act == "upload-url":
-                    name = Path(data["filename"]).name
-                    return self.send(200, {"put_url": file_url(f"{t['order_id']}/{t['local_id']}/{name}")})
+                    name = safe_name(data["filename"])
+                    return self.send(200, {"put_url": file_url(f"{t['order_id']}/{t['local_id']}/{name}", "PUT")})
                 elif act == "complete":
-                    t["status"] = "done"; t["outputs"] = [Path(n).name for n in data.get("outputs", [])]
+                    outputs = [safe_name(n) for n in data.get("outputs", [])]
+                    if t["status"] != "running" or not outputs or any(
+                            f"{t['order_id']}/{t['local_id']}/{n}" not in S["files"] for n in outputs):
+                        return self.send(409, {"error": "việc không đang chạy hoặc thiếu file kết quả"})
+                    t["status"] = "done"; t["outputs"] = outputs
                     t["seconds"] = data.get("seconds"); check_order_done(t["order_id"])
                 elif act == "release":
                     t["status"] = "ready"; t["attempts"] -= 1

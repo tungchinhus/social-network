@@ -5,6 +5,7 @@
   "gpu_window": "23:00-03:00",
   "poll_seconds": 5,
   "claude_cmd": ["claude"],
+  "gemini_tasks": [],
   "comfy_host": "127.0.0.1:8188",
   "work_dir": "D:\\projects\\social_media\\video_general\\projects\\_orders_test"
 }
