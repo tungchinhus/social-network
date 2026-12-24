@@ -1,0 +1,141 @@
+{
+  "project": "Thủy Quái Vịnh Hạ Long — Scene 1 (00:00–00:30) — bản photoreal",
+  "version": "1.3 (2026-11-28) — bỏ 'full-frame mirrorless camera, 35mm lens' (model vẽ luôn chiếc máy ảnh vào shot 1.2)",
+  "fps": 24,
+  "aspect": "16:9",
+  "look": "documentary-realistic travel footage, overcast morning, soft diffused light, natural muted colors, subtle film grain",
+  "characters": {
+    "man_char": "29-year-old Vietnamese man, short black hair slightly messy from wind, tanned skin with visible pores and light stubble, angular face, wearing a dark navy waterproof windbreaker over a gray t-shirt, black sports watch on left wrist",
+    "woman_char": "26-year-old Vietnamese woman, long black hair in a loose ponytail with flyaway strands, natural skin with freckles and no heavy makeup, wearing a sand-beige expedition jacket",
+    "patrol_boat": "8-meter white speedboat with orange accent stripes, smoked windshield, twin outboard engines, slightly worn and wet hull",
+    "halong_env": "Ha Long Bay limestone karst islands covered in dark green vegetation, jade-green water, low mist between the islands"
+  },
+  "keyframe_defaults": {
+    "model": "RealVisXL_V5.0 (SDXL photoreal)",
+    "width": 1344,
+    "height": 768,
+    "steps": 30,
+    "cfg": 4.5,
+    "sampler": "dpmpp_2m_sde",
+    "scheduler": "karras",
+    "variants_per_shot": 4,
+    "positive_suffix": "candid documentary film still, natural overcast daylight, realistic skin texture, slight motion blur, subtle film grain, muted natural colors, plain unbranded clothing",
+    "negative": "illustration, painting, drawing, cartoon, anime, 3d render, cgi, octane, unreal engine, plastic skin, airbrushed, smooth skin, beauty filter, oversaturated, hdr, glowing, perfect symmetry, studio lighting, text, watermark, logo, deformed hands, extra fingers, blurry face, (logo:1.5), (brand logo on clothing:1.5), (nike swoosh:1.4), brand name, lettering, printed text on jacket, looking at camera, posing, camera, photographer"
+  },
+  "shots": [
+    {
+      "id": "1.1",
+      "time": "00:00-00:05",
+      "duration": 5,
+      "engine": "cloud_or_local",
+      "type": "broll",
+      "purpose": "Thiết lập không gian hùng vĩ, cano nhỏ bé",
+      "keyframe": "aerial drone photograph high above Ha Long Bay, a small white speedboat with orange stripes leaving a long white wake between two towering limestone karst islands, low mist drifting between the islands, jade-green water, overcast soft light",
+      "motion_seedance": "Slow aerial drone push forward and gentle descent toward the speedboat. The boat moves steadily forward leaving a widening white wake. Mist drifts slowly between the karst islands. Natural, smooth drone movement, no sudden changes.",
+      "motion_wan": "aerial drone shot slowly flying forward over Ha Long Bay, small white speedboat moving forward leaving white wake, mist drifting between limestone islands, realistic, natural motion",
+      "audio": "Sóng nhẹ, gió cao, máy cano xa; nhạc: pad dây + đàn tranh vào"
+    },
+    {
+      "id": "1.2",
+      "time": "00:05-00:08",
+      "duration": 3,
+      "engine": "local_wan",
+      "type": "broll",
+      "purpose": "Cảm giác tốc độ, chất liệu nước thật",
+      "keyframe": "low angle photograph from the bow of a speedboat skimming over jade-green water, spray and foam in the foreground, limestone karst islands in soft mist ahead, overcast morning",
+      "motion_seedance": "Low handheld camera at the bow, boat gliding forward, water spray splashing past the lens, karst islands slowly approaching. Slight natural camera shake.",
+      "motion_wan": "low camera at front of speedboat moving forward fast over green water, water spray and foam, limestone islands ahead in mist, handheld, realistic",
+      "audio": "Nước rẽ mạn, gió rít"
+    },
+    {
+      "id": "1.3",
+      "time": "00:08-00:13",
+      "duration": 5,
+      "engine": "cloud_seedance",
+      "type": "hero",
+      "purpose": "Giới thiệu Dân, thư thái — thoại 00:09 \"Đẹp phết đấy! Em thấy sao?\"",
+      "refs": [
+        "man_char",
+        "patrol_boat",
+        "halong_env"
+      ],
+      "keyframe": "medium side-angle photograph of {man_char} driving a speedboat, both hands gripping the steering wheel, body turned toward the bow, head turned to the side toward an off-screen passenger with a relaxed half smile, eyes not looking at the camera, wind blowing his hair, limestone karst islands and mist behind him",
+      "motion_seedance": "@man_char steers the boat with one hand, wind moves his hair and jacket. He turns his head toward the passenger, smiles and speaks briefly. Small natural head and shoulder movements, blinking. Handheld camera with gentle sway, background karst islands slowly sliding past.",
+      "audio": "Thoại Dân (J-cut vào trước 0.5s); gió; nhạc êm"
+    },
+    {
+      "id": "1.4",
+      "time": "00:13-00:19",
+      "duration": 6,
+      "engine": "cloud_seedance",
+      "type": "hero",
+      "purpose": "Linh ngỡ ngàng trước vẻ đẹp — thoại 00:14",
+      "refs": [
+        "woman_char",
+        "man_char",
+        "halong_env"
+      ],
+      "keyframe": "over-the-shoulder photograph inside a speedboat: in the blurred foreground the navy windbreaker shoulder of a man, in focus {woman_char} sitting in the boat, she looks out at the limestone islands with quiet awe, wind blowing loose strands of her hair, soft light through the mist",
+      "motion_seedance": "Over-the-shoulder from @man_char toward @woman_char. She gazes at the scenery, slowly breathes in, lips part as she speaks softly in awe. Wind moves her hair strands. The foreground shoulder sways slightly with the boat. Shallow depth of field, natural motion.",
+      "audio": "Thoại Linh; violin dâng"
+    },
+    {
+      "id": "1.5",
+      "time": "00:19-00:22",
+      "duration": 3,
+      "engine": "local_wan",
+      "type": "broll",
+      "purpose": "POV của Linh, thở cho người xem",
+      "keyframe": "point of view photograph from a moving boat, a huge limestone karst island passing close by on the right, sun rays breaking through mist, calm jade water, overcast",
+      "motion_seedance": "POV from the moving boat, a giant limestone island slides past on the right, sun rays shift through the mist, gentle boat rocking.",
+      "motion_wan": "point of view from moving boat, large limestone island passing by, sun rays through mist, calm green water, gentle rocking, realistic",
+      "audio": "Ambience, nhạc đỉnh êm"
+    },
+    {
+      "id": "1.6",
+      "time": "00:22-00:25",
+      "duration": 3,
+      "engine": "cloud_seedance",
+      "type": "hero",
+      "purpose": "Bước ngoặt cảm xúc: nụ cười tắt",
+      "refs": [
+        "woman_char"
+      ],
+      "keyframe": "close-up portrait photograph of {woman_char}, her smile fading, eyes focused down toward the water beside the boat, slight frown, natural overcast light, wind in her hair",
+      "motion_seedance": "Close-up of @woman_char. Her smile slowly fades, her eyes shift down toward the water, eyebrows tighten, she leans slightly forward. Subtle, realistic micro-expressions, blinking, hair moving in the wind. Slow push-in.",
+      "audio": "Nhạc mỏng dần, tremolo dây cao; Linh hít vào"
+    },
+    {
+      "id": "1.7",
+      "time": "00:25-00:28",
+      "duration": 3,
+      "engine": "cloud_or_local",
+      "type": "insert",
+      "purpose": "Điềm báo — thoại 00:25 \"Anh Dân... cái gì dưới nước vậy?!\"",
+      "keyframe": "photograph looking down at jade-green water right beside a white speedboat hull, the water darkening as an enormous dark shadow moves beneath the surface, small bubbles rising, foam on the surface",
+      "motion_seedance": "Looking down at the water beside the boat. A colossal dark shadow glides slowly beneath the surface, the water darkens, bubbles rise and the surface begins to swirl. Handheld, realistic water physics.",
+      "motion_wan": "looking down at green water beside white boat, huge dark shadow moving under the water surface, bubbles rising, water swirling, realistic",
+      "audio": "Nhạc NGẮT ở 25.5s; sub-bass whoosh dưới nước, nước xoáy ùng ục"
+    },
+    {
+      "id": "1.8",
+      "time": "00:28-00:30",
+      "duration": 2,
+      "engine": "cloud_seedance",
+      "type": "hero",
+      "purpose": "Cliffhanger chuyển sang Scene 2",
+      "refs": [
+        "patrol_boat",
+        "sea_monster"
+      ],
+      "keyframe": "underwater photograph tilted dutch angle looking up at the silhouette of a small speedboat hull on the bright surface, an enormous dark creature shape passing just beneath it in the murky green water, particles and light rays",
+      "motion_seedance": "Underwater, tilted camera looking up at the boat silhouette. A gigantic dark creature body glides slowly beneath the boat, displacing particles. Murky green water, light rays flicker from the surface. Slow, heavy, ominous motion.",
+      "audio": "Sub-drop, bọt khí; chuyển Scene 2"
+    }
+  ],
+  "notes_test_2026_11_28": {
+    "dat": "1.1 (#2), 1.2 (#3), 1.5 (#1, #3): dùng được ngay",
+    "mot_phan": "1.3, 1.4, 1.6: người rất thật nhưng sai biểu cảm/bố cục (nhìn thẳng ống kính, cười thay vì nụ cười tắt dần; 1.4 ra two-shot, áo Dân sai màu) → sửa bằng chuyển động i2v hoặc reference",
+    "hong": "1.7 (không có bóng đen dưới nước), 1.8 (thuyền chìm dưới nước, không có quái vật) → SDXL không vẽ được hiệu ứng phức tạp; tạo bằng model video (Seedance text-to-video) hoặc ghép VFX"
+  }
+}

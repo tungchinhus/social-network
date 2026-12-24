@@ -1,0 +1,45 @@
+{
+  "project": "mien-tay-mua-nuoc-noi-thap-nien-80",
+  "version": "2 — bản người thật (thay bản vẽ bằng code)",
+  "aspect": "9:16",
+  "characters": {
+    "ong_tu": "a 65-year-old Vietnamese fisherman, deeply weathered sun-darkened skin with wrinkles and age spots, thin wiry build, short grey hair and white stubble, wearing a faded brown ao ba ba shirt with rolled sleeves and black trousers rolled to the knees, worn conical palm-leaf hat",
+    "co_ba": "a 35-year-old Vietnamese farm woman, tanned skin without makeup, black hair tied in a low bun, faded black ao ba ba shirt, a black-and-white checkered khan ran scarf around her neck, conical palm-leaf hat",
+    "be_ut": "a 9-year-old Vietnamese boy, thin and sun-tanned, short messy black hair, worn off-white cotton shirt and dark shorts, barefoot",
+    "env": "1980s Mekong Delta flood season in An Giang Vietnam, vast flooded rice fields of muddy brown silty water, distant line of coconut palms and bamboo, simple thatched palm-leaf houses on wooden stilts"
+  },
+  "keyframe_defaults": {
+    "model": "RealVisXL_V5.0_fp16.safetensors",
+    "width": 768, "height": 1344, "steps": 30, "cfg": 4.5,
+    "sampler": "dpmpp_2m_sde", "scheduler": "karras", "variants_per_shot": 4,
+    "positive_suffix": "candid documentary photograph, shot on 35mm color negative film in the 1980s, Kodak Gold 200, natural light, realistic skin texture with visible pores, subtle film grain, muted faded colors, plain worn clothing",
+    "negative": "illustration, painting, drawing, cartoon, anime, 3d render, cgi, octane, unreal engine, plastic skin, airbrushed, smooth skin, beauty filter, oversaturated, hdr, glowing, studio lighting, text, watermark, logo, lettering, deformed hands, extra fingers, extra limbs, blurry face, looking at camera, posing, smiling at camera, modern clothing, t-shirt print, sunglasses, wristwatch, plastic, plastic bucket, motorbike, car, power lines, concrete, brick house, metal roof, smartphone"
+  },
+  "wan_defaults": {
+    "width": 720, "height": 1280, "length": 81, "fps": 16, "shift": 5.0,
+    "negative": "cartoon, illustration, cgi, static image, frozen, morphing, warping, flicker, distorted face, deformed hands, extra fingers, extra limbs, sudden camera jump, text, watermark, oversaturated, overexposed"
+  },
+  "shots": [
+    {"id": "s01", "text": ["Miền Tây, mùa nước nổi", "những năm 80"], "text_y": 330, "text_sizes": [64, 46],
+     "keyframe": "wide shot from water level at sunrise, {ong_tu} standing at the stern of a small narrow three-plank wooden sampan, rowing with a long wooden oar across calm flooded fields, {env}, low warm sun haze, mist on the water, 28mm",
+     "motion": "the old man rows slowly with steady natural strokes, the wooden sampan glides forward from left to right, gentle ripples spread on the brown water, mist drifts, camera holds steady at water level"},
+    {"id": "s02", "text": ["Nước lên, nhà kê gác tre.", "Đi đâu cũng bằng xuồng."], "text_y": 1110,
+     "keyframe": "medium wide shot of a thatched palm-leaf house raised on bamboo stilts in the middle of floodwater, {co_ba} squatting on the bamboo platform cooking over a small clay stove with smoke rising, {be_ut} sitting at the edge of the platform with his feet in the water, a wooden sampan tied to a stilt, coconut palms around, soft morning light, 35mm",
+     "motion": "cooking smoke rises and drifts, the woman stirs a pot, the boy swings his feet in the water making small splashes, the tied sampan bobs slightly, slow gentle push-in"},
+    {"id": "s03", "text": ["Bông điên điển vàng bờ kênh,", "bông súng tím mặt ruộng."], "text_y": 1110, "text_sizes": [50, 50],
+     "keyframe": "medium close shot, {co_ba} sitting in a small wooden sampan picking clusters of yellow sesbania flowers (dien dien) from a bush at the canal bank into a woven bamboo basket, purple water lilies floating around the boat, soft overcast light, shallow depth of field, 85mm",
+     "motion": "the woman's hands pick yellow flowers and drop them into the basket, flowers sway in a light breeze, water lilies bob gently on the water, natural handheld feel"},
+    {"id": "s04", "text": ["Cá theo con nước về,", "đong bằng giạ."], "text_y": 1110,
+     "keyframe": "medium shot, {ong_tu} standing in a wooden sampan lifting a square fishing net full of small wriggling silver fish out of the flooded field, water pouring from the net, {be_ut} in the boat holding a woven bamboo basket, late afternoon golden light, 50mm",
+     "motion": "the old man lifts the net out of the water, small silver fish jump and glint, water streams down from the net, the boy leans forward with the basket, camera static"},
+    {"id": "s05", "text": ["Chiều mưa giăng trắng cánh đồng."], "text_y": 1130,
+     "keyframe": "wide shot of heavy afternoon rain sweeping across endless flooded fields, grey sky, two small figures in conical hats sitting in a wooden sampan in the middle distance, rain streaks, coconut palms faded in the rain haze, 28mm",
+     "motion": "heavy rain falls, a curtain of rain moves across the field, countless ripples on the water surface, the sampan drifts slowly, palms sway in the wind"},
+    {"id": "s06", "text": ["Đêm thắp đèn dầu", "đi thăm câu."], "text_y": 1110,
+     "keyframe": "night on the flooded field under a full moon, {ong_tu} sitting in a wooden sampan holding up a small glass kerosene lamp to check a row of bamboo fishing rods stuck in the water, warm flickering lamp light on his face, deep blue moonlit night, fireflies, 35mm, low light film grain",
+     "motion": "the kerosene flame flickers, the man slowly raises the lamp and leans toward a fishing rod, the sampan glides slowly, moonlight shimmers on the water, fireflies drift"},
+    {"id": "s07", "text": ["Mùa nước nổi", "ký ức sông nước"], "text_y": 330, "text_sizes": [84, 54], "end_card": true,
+     "keyframe": "sunset over the flooded Mekong Delta, silhouettes of a family in a wooden sampan, a man rowing, a woman and a small boy sitting, a thatched stilt house and coconut palms in silhouette, orange and violet sky reflected on still water, wide shot, 24mm",
+     "motion": "the sampan glides slowly across the reflection, birds fly across the sky, the water ripples softly, very slow pull-back"}
+  ]
+}

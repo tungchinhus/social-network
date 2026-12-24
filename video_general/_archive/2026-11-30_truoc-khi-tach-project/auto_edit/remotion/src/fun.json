@@ -1,0 +1,25 @@
+{
+ "stickers": [
+  {"t": 2.05, "dur": 1.55, "text": "Tua lại từ đầu nha!", "x": 540, "y": 250, "rot": -4, "sfx": "rewind"},
+  {"t": 4.60, "dur": 2.30, "text": "Từ từ thôi,\nđứt tay là toang!", "x": 640, "y": 250, "rot": 5, "sfx": "boing"},
+  {"t": 8.70, "dur": 2.40, "text": "Hồi hộp quá đi!", "x": 400, "y": 250, "rot": -6, "sfx": "pop"},
+  {"t": 12.45, "dur": 2.00, "text": "Gói kỹ như\ngói bánh chưng!", "x": 650, "y": 270, "rot": 5, "sfx": "boing"},
+  {"t": 15.10, "dur": 2.30, "text": "Cấm bóp nổ xốp!", "x": 600, "y": 270, "rot": -5, "sfx": "bubbles"},
+  {"t": 18.10, "dur": 2.30, "text": "Và đó là...", "x": 540, "y": 270, "rot": 0, "sfx": "pop"},
+  {"t": 25.05, "dur": 2.20, "text": "Khoan, còn nữa!", "x": 620, "y": 270, "rot": 6, "sfx": "boing"},
+  {"t": 28.10, "dur": 2.20, "text": "Xốp ơi là xốp!", "x": 420, "y": 270, "rot": -6, "sfx": "bubbles"},
+  {"t": 35.45, "dur": 1.45, "text": "Soi kỹ như\nthám tử!", "x": 650, "y": 330, "rot": 5, "sfx": "pop"},
+  {"t": 37.70, "dur": 2.70, "text": "Comment 1 hay 2?", "x": 540, "y": 290, "rot": -3, "sfx": "boing"}
+ ],
+ "reveals": [
+  {"t": 20.70, "text": "TÈN TEN!", "x": 870, "y": 660},
+  {"t": 32.20, "text": "BÙM!", "x": 870, "y": 650}
+ ],
+ "drumrolls": [
+  {"from": 18.90, "to": 20.70},
+  {"from": 30.40, "to": 32.20}
+ ],
+ "questionMarks": {"from": 0.0, "to": 2.0},
+ "magnifier": {"from": 35.45, "to": 36.95, "x": 440, "y": 1030},
+ "whooshes": [14.70, 24.70, 37.00]
+}

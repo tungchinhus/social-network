@@ -1,0 +1,56 @@
+---
+name: auto-edit-pipeline
+description: Pipeline dựng tự động của dự án trên máy local có GPU — faster-whisper, ffmpeg NVENC, Remotion, phân tích cảnh, cắt khoảng lặng, làm mờ riêng tư, render. Dùng khi chạy/sửa script trong auto_edit/, tự động hoá dựng, tối ưu render GPU.
+---
+
+# Auto-Edit Pipeline (local GPU)
+
+## Trạng thái
+- version: 1.1 · last_updated: 2026-11-27 · confidence: trung bình
+
+## Phần cứng mục tiêu
+- NVIDIA RTX 4050 Laptop 6GB VRAM, 32GB RAM, Windows; Python 3.10; Node cho Remotion 4.x.
+
+## Luồng chuẩn
+```
+input/*.mp4
+ → analyze.py        (scene/keyframe, độ mờ, năng lượng âm thanh → work/analysis/)
+ → transcribe        (faster-whisper large-v3, word timestamps)
+ → cut.py            (bỏ khoảng lặng/lỗi, chọn đoạn hook → timeline_proposal.json)
+ → privacy.py        (làm mờ mặt/biển số/thông tin nhạy cảm nếu cần)
+ → make_captions.py  (captions.json / .srt / .ass)
+ → make_music.py     (nhạc + SFX + ducking + loudnorm)
+ → remotion render   (Captions, Footage, EndCards…)
+ → output/
+```
+
+## Thực hành tốt
+- **Idempotent & cache:** mỗi bước ghi output vào `work/` kèm hash nguồn (`source.sha256`); bỏ qua nếu đã có.
+- **Whisper trên 6GB:** `compute_type="int8_float16"`, `beam_size=5`, `vad_filter=True`; gặp OOM → `int8` hoặc model `medium`.
+- **Encode GPU:** `h264_nvenc`/`hevc_nvenc` `-preset p5 -cq 19–21`; giải mã `-hwaccel cuda`.
+- **Remotion:** render `--concurrency` 2–4 trên laptop; giữ media trong `public/media`, tránh đường dẫn tuyệt đối Windows.
+- **Không render lại toàn bộ** khi chỉ sửa caption: tách lớp caption overlay nếu cần.
+- Proxy 540p để thử nhanh; render cuối mới full res.
+
+## Thông số xuất bản YouTube (theo trang hỗ trợ chính thức của YouTube)
+- Container MP4, H.264 High Profile, quét liên tục (progressive), 2 B-frame liên tiếp, closed GOP dài bằng nửa frame rate, CABAC, chroma 4:2:0, VBR. (nguồn: support.google.com/youtube/answer/1722171 — tin cậy: cao)
+- **Giữ frame rate gốc lúc quay/sinh**, không resample. Các mức phổ biến: 24/25/30/48/50/60.
+- Bitrate SDR khuyến nghị (fps chuẩn / fps cao): 1080p 8 / 12 Mbps; 1440p 16 / 24; 4K 35–45 / 53–68 Mbps. Âm thanh stereo 384 kbps AAC-LC, 48kHz. Đây là mức tối thiểu tham khảo; upload cao hơn sẽ giảm artifact khi YouTube nén lại. (Trang hỗ trợ có nhiều phiên bản số liệu khác nhau — kiểm lại định kỳ.)
+```bash
+# 1080p24 cho YouTube: GOP = 12 (nửa fps), 2 B-frame, closed GOP
+ffmpeg -i master.mov -c:v h264_nvenc -profile:v high -preset p6 -rc vbr -cq 18 -b:v 16M -maxrate 24M \
+  -g 12 -bf 2 -flags +cgop -pix_fmt yuv420p -c:a aac -b:a 384k -ar 48000 -movflags +faststart yt_1080p24.mp4
+```
+
+## Kiểm tra chất lượng tự động
+- Loudness (`ebur128`) đạt mục tiêu; không clip.
+- Không đoạn đen/đứng hình > 1s (`blackdetect`, `freezedetect`).
+- Caption lệch ≤ 80ms; không tràn vùng an toàn.
+
+```bash
+ffmpeg -i out.mp4 -vf "blackdetect=d=0.5,freezedetect=n=0.003:d=1" -af ebur128 -f null - 2>&1 | tail -40
+```
+
+## Áp dụng vào dự án này
+- Thư mục: `auto_edit/scripts/`, `auto_edit/remotion/src/`, model tại `auto_edit/models/faster-whisper-large-v3`.
+- Khi học được kỹ thuật dựng mới ở kỹ năng khác → ghi "đề xuất triển khai" vào `skills_lab/research_queue.md` mục "Ý tưởng cho auto_edit"; không tự sửa code trong phiên học.

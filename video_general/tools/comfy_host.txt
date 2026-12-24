@@ -1,0 +1,4 @@
+# Địa chỉ ComfyUI trên máy host GPU 24GB, dạng IP:cổng (vd. 192.168.1.50:8188).
+# Sửa dòng dưới sau khi bật tools/start_host_comfyui.ps1 trên host (script in ra IP).
+# Biến môi trường COMFY_HOST, nếu có, được ưu tiên hơn file này.
+127.0.0.1:8188

@@ -1,0 +1,41 @@
+# 📓 Learning Log
+
+## 2026-11-27 — Khởi tạo bộ kỹ năng
+- Đã học: hook 1.5–3s quyết định giữ chân; retention editing = cắt bỏ thời gian không giúp hiểu/cảm/mong đợi, tránh over-edit; không có model AI video thắng mọi shot — chọn theo shot (Seedance: nhất quán nhân vật, Veo: thoại có âm thanh, Kling: chuyển động/multi-shot); Kling 4.0 (10/2026) sinh tới 30s.
+- File đã tạo: 11 kỹ năng trong `skills/`, `skills_lab/*`, `CLAUDE.md`.
+- Câu hỏi mở: xem `research_queue.md`.
+
+## 2026-11-27 (phiên 2) — pro-editing-craft, ai-footage-realism
+- Đã học: Rule of Six của Murch (cảm xúc 51% > câu chuyện 23% > nhịp 10% > eye trace > 2D > 3D; hy sinh từ dưới lên); continuity editing (cut on action, eyeline, 180°, 30°); J/L-cut; quy tắc shutter 180° và không trộn fps; speed ramp phải có ease, optical flow so với frame blend; dialogue editing với room tone; thông số upload YouTube chính thức; quy trình làm clip AI như thật theo thứ tự upscale → grade → blur → grain + âm nền.
+- File đã sửa: skills/pro-editing-craft (mới), skills/ai-footage-realism (mới), sound-design-music 1.1, auto-edit-pipeline 1.1, SKILL_INDEX, sources, research_queue.
+- Câu hỏi mở: kiểm chứng quy trình realism bằng nguồn độc lập; upscaler local cho 6GB.
+
+## 2026-11-27 (phiên 3) — Thử nghiệm thực tế
+- Đã tạo `tools/realism_test.py` (upscale → grade → blur → grain, nội suy 16→24fps, xuất bản so sánh) và `tools/build_demo_test.py` (demo 15s từ ảnh Dân + thoại sc1, bản hard cut so với J-cut, room tone, -14 LUFS).
+- Kết quả: chạy được trên máy (CPU), xuất 1080p24, loudness -13.8 LUFS. Bản "như thật" giảm bão hoà, mềm cạnh, có vignette và grain; J-cut giúp chuyển cảnh liền hơn.
+- Lưu ý: ảnh so sánh nên lấy khung giữa shot, không lấy ngay điểm cắt; khi lia máy trong shot phải tránh để vật thể ngoài ý muốn lọt vào khung.
+
+## 2026-11-28 — ai-video-generation (2 mục [ưu tiên]) + tin mới gắn nhãn AI
+- Đã học: Seedance 2.5 sinh 4–30s, 1080p tối đa, ref 30 ảnh/10 video/10 audio, audio gốc kèm giá (~0.27 $/s 720p API); ref ảnh/audio miễn phí, ref video tốn tiền → khoá nhân vật bằng ảnh. Seedance 2.5 Flash (12/11) cho nháp rẻ.
+- Kling 4.0: 30s, 10 keyframe, 15 Omni ref, API ~0.16/0.24 $/s (720p/1080p); audio gốc chưa rõ. Veo 3.1 vẫn 8s; bậc Lite 0.05–0.08 $/s hợp làm nháp; Sora API được báo ngừng 09/2026.
+- Local 6GB: Wan 2.2 TI2V-5B GGUF + lightx2v 4-step cho B-roll; LTX-2 distilled GGUF Q4 + Gemma GGUF có người chạy trên 6GB (RAM ≥32GB) và có audio gốc — sửa nhận định cũ "LTX-2 không hợp 6GB".
+- Tin mới: TikTok siết nhãn AI (11/2026), ra Likeness Detection toàn cầu (23/11), công cụ kiểm tra AI dựa C2PA/watermark, cho người xem lọc bớt AI trong For You; YouTube vẫn yêu cầu khai báo nội dung AI trông như thật.
+- File đã sửa: skills/ai-video-generation/SKILL.md (1.1→1.2), skills_lab/SKILL_INDEX.md, sources.md, research_queue.md, learning_log.md.
+- Câu hỏi mở: credit Akool thực tế; đo Wan 5B / LTX-2 GGUF trên RTX 4050; Kling 4.0 audio/API.
+
+## 2026-11-28 (phiên 2, chạy bù lịch T7) — color-grading-look + story-structure-scripting + tin Resolve 21.1
+- Đã học: correction và grading là 2 lượt riêng; đọc bằng scope (đen ~0, trắng ~100, R/G/B cân ở vùng trắng, da trên skin-tone line); upscale trước rồi mới khớp màu; Shot Match chỉ là lượt đầu, phải kiểm lại da + vùng đèn/lửa.
+- Prompt màu: ghi nhiệt độ màu bằng Kelvin + 1 dòng palette 3–5 màu lặp lại; sinh shot toàn cảnh trước làm reference màu. LUT sáng tạo 30–60% (sửa khuyến nghị cũ 60–80%); web/điện thoại nên nhắm gamma 2.2, gắn tag BT.709.
+- Kịch bản (phim AI đoạt giải 2026): ý tưởng 1 câu; 1 nhân vật + vết thương rõ, kết trả lời vết thương; chọn điểm cảm xúc cuối trước; tiền đề là câu hỏi/mâu thuẫn; chủ đề trừu tượng → 1 luật hình ảnh; dồn thời gian vào kịch bản và phong cách hình; phim đoạt giải thường dài 5–8 phút.
+- Tin mới: DaVinci Resolve 21.1 (09/2026, free) thêm transform log mới, ACES, trim HDR, tích hợp trợ lý AI (Claude/Codex); Resolve 21 Studio có bộ AI CineFocus/UltraSharpen/Motion Deblur.
+- File đã sửa: skills/color-grading-look/SKILL.md (1.0→1.1), skills/story-structure-scripting/SKILL.md (1.0→1.1), skills_lab/SKILL_INDEX.md, sources.md, research_queue.md, learning_log.md.
+- Câu hỏi mở: look màu của kênh phim AI lớn (chưa có nguồn dữ liệu); thử gamma 2.2 vs 2.4 trên điện thoại.
+
+## 2026-11-29 — Tổng kết tuần (CN): auto-edit-pipeline + rà soát mâu thuẫn + tin CapCut/Remotion
+- Đã học: faster-whisper int8 dùng ~2.9GB VRAM (so với ~4.5GB fp16) mà không chậm hơn; batched nhanh ~3.7× nhưng thêm ~1.5GB. large-v3-turbo = decoder 4 lớp, nhanh, giảm chất lượng nhẹ → dùng làm nháp. PhoWhisper (VinAI, 844h tiếng Việt, VIVOS WER 4.67) có bản CT2 cho faster-whisper nhưng chưa so trực tiếp với Whisper gốc → cần A/B.
+- FFmpeg 8.x có filter `whisper` (whisper.cpp) nhưng chỉ mốc theo câu → hợp SRT nháp/QC, không thay caption từng chữ. Loudnorm phải 2-pass + `linear=true` + `-ar 48000`.
+- Tin mới: Remotion v4.0.464 có `@remotion/effects` (50+ hiệu ứng), Studio tương tác + Agent Skills (11/2026), Media Parser → Mediabunny; CapCut World London 26/11/2026: EditPilot, plugin ChatGPT, agentic editing thử nghiệm, công cụ kiểm tra nội dung AI tạo bằng CapCut/Dreamina.
+- Rà soát tuần: lệnh ffmpeg trong ai-footage-realism chạy blur trước LUT và LUT 100% (mâu thuẫn thứ tự của chính nó và color-grading-look 30–60%) → đã sửa; SKILL_INDEX ghi ai-footage-realism 1.0 trong khi file là 1.1 → đã đồng bộ (nay 1.2). Không thấy kỹ năng trùng lặp cần gộp; chưa cần kỹ năng mới.
+- Mục [ưu tiên] đo credit Akool: chưa làm được (cần người dùng chạy thử) — giữ nguyên trong queue.
+- File đã sửa: skills/auto-edit-pipeline/SKILL.md (1.1→1.2), skills/ai-footage-realism/SKILL.md (1.1→1.2), skills_lab/SKILL_INDEX.md, sources.md, research_queue.md, learning_log.md. Bản sao trước khi sửa: skills_lab/archive/2026-11-29/.
+- Câu hỏi mở: A/B ASR tiếng Việt trên audio dự án; ffmpeg trên máy có filter whisper chưa; thử @remotion/effects cho grain.

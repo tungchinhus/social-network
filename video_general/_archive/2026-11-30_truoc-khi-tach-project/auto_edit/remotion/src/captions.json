@@ -1,0 +1,93 @@
+[
+ {
+  "start": 0.0,
+  "end": 1.95,
+  "text": "Trong thùng này\ncó gì?",
+  "key": "có gì?",
+  "top": true
+ },
+ {
+  "start": 2.0,
+  "end": 3.65,
+  "text": "Khui kiện\nnước hoa",
+  "key": "nước hoa",
+  "top": false
+ },
+ {
+  "start": 3.7,
+  "end": 7.65,
+  "text": "Rạch lớp băng keo",
+  "key": "băng keo",
+  "top": false
+ },
+ {
+  "start": 7.7,
+  "end": 12.15,
+  "text": "Mở nắp thùng",
+  "key": "Mở nắp",
+  "top": false
+ },
+ {
+  "start": 12.2,
+  "end": 14.65,
+  "text": "2 gói bọc\nchống sốc kỹ",
+  "key": "chống sốc",
+  "top": false
+ },
+ {
+  "start": 14.7,
+  "end": 17.65,
+  "text": "Mở gói đầu tiên",
+  "key": "đầu tiên",
+  "top": false
+ },
+ {
+  "start": 17.7,
+  "end": 20.65,
+  "text": "Lộ diện\nhộp màu xanh",
+  "key": "màu xanh",
+  "top": false
+ },
+ {
+  "start": 20.7,
+  "end": 24.65,
+  "text": "John Varvatos\nArtisan Blu",
+  "key": "Artisan Blu",
+  "top": true
+ },
+ {
+  "start": 24.7,
+  "end": 27.65,
+  "text": "Tới gói thứ hai",
+  "key": "thứ hai",
+  "top": false
+ },
+ {
+  "start": 27.7,
+  "end": 32.15,
+  "text": "Gỡ lớp xốp\nchống sốc",
+  "key": "chống sốc",
+  "top": false
+ },
+ {
+  "start": 32.2,
+  "end": 35.15,
+  "text": "Club de Nuit\nIntense Man",
+  "key": "Intense Man",
+  "top": true
+ },
+ {
+  "start": 35.2,
+  "end": 36.95,
+  "text": "Logo Armaf\ndưới đáy hộp",
+  "key": "Armaf",
+  "top": false
+ },
+ {
+  "start": 37.0,
+  "end": 38.9,
+  "text": "Bạn chọn\nchai nào?",
+  "key": "chai nào?",
+  "top": false
+ }
+]

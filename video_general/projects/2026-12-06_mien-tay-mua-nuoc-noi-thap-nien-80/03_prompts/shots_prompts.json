@@ -1,0 +1,17 @@
+{
+  "project": "mien-tay-mua-nuoc-noi-thap-nien-80",
+  "aspect": "9:16",
+  "fps": 24,
+  "look_suffix": "1980s Vietnamese Mekong Delta, shot on 35mm color negative film, faded warm colors, lifted blacks, soft halation, visible film grain, restrained muted palette, natural light, no text, no watermark",
+  "negative": "modern buildings, motorbikes, plastic, power lines, smartphones, concrete, text, logo, watermark, deformed hands, extra fingers, oversaturated, HDR, glossy CGI",
+  "shots": [
+    {"id": "s01", "seconds": 7, "keyframe": "Vast flooded rice fields stretching to the horizon at sunrise, a small three-plank wooden sampan (xuong ba la) with one rower in a conical hat gliding across calm brown water, distant line of coconut palms, low sun haze, wide shot from water level, 24mm", "motion": "slow lateral tracking shot following the sampan left to right, gentle ripples, mist drifting, camera stays at water level"},
+    {"id": "s02", "seconds": 7, "keyframe": "Thatched palm-leaf house raised on bamboo platforms in the middle of floodwater, coconut palms around, cooking smoke rising from the kitchen, a wooden sampan tied to a pole, morning light, medium wide shot, 35mm", "motion": "slow push-in toward the house, smoke rising and drifting, sampan bobbing slightly"},
+    {"id": "s03", "seconds": 7, "keyframe": "Close view of yellow sesbania flowers (dien dien) along a canal bank and purple water lilies floating on flooded fields, soft overcast light, shallow depth of field, 85mm", "motion": "gentle breeze moving flowers, water lilies bobbing, slow rack focus from flowers to water"},
+    {"id": "s04", "seconds": 7, "keyframe": "Row of wooden fishing poles and nets stretching across a flooded field, a fisherman in a sampan lifting a net full of small silver fish, late afternoon light, medium shot, 50mm", "motion": "fisherman lifts the net, fish splash and glint, water drips, camera static on tripod"},
+    {"id": "s05", "seconds": 7, "keyframe": "Afternoon rain sweeping across endless flooded fields, grey sky, rain streaks, a lone sampan with a person under a conical hat in the distance, wide shot, 28mm", "motion": "rain curtain moving across the field, thousands of ripples on the water, sampan drifting slowly"},
+    {"id": "s06", "seconds": 8, "keyframe": "Night on the flooded field, full moon, a man in a sampan holding a small kerosene lamp checking a line of fishing rods stuck in the water, fireflies, warm lamp glow against deep blue night, 35mm", "motion": "lamp flame flickering, sampan gliding slowly past the rods, fireflies drifting, moonlight shimmer on water"},
+    {"id": "s07", "seconds": 5, "keyframe": "Sunset over the flooded Mekong Delta, silhouettes of coconut palms and a stilt house, orange and violet sky reflected on still water, wide shot, 24mm", "motion": "very slow pull-back, birds flying across the sky, reflection rippling softly"}
+  ],
+  "notes": "Image-first: sinh keyframe (host SDXL/Flux hoặc cloud) rồi image-to-video (Seedance 2.5 / Kling 4.0 / Wan 2.2 I2V). Ghép look_suffix vào cuối mỗi keyframe prompt. Bật nhãn AI khi đăng."
+}

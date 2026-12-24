@@ -1,0 +1,15 @@
+{
+  "web_url": "https://web-cua-ban.vn",
+  "token": "",
+  "machine": "host",
+  "gpu_window": "23:00-03:00",
+  "gpu_stop_minutes_before_end": 15,
+  "poll_seconds": 30,
+  "backup_delay_minutes": 10,
+  "claude_cmd": ["claude"],
+  "claude_model": "",
+  "gemini_tasks": [],
+  "gemini_fallback_claude": true,
+  "comfy_host": "127.0.0.1:8188",
+  "work_dir": "D:\\orders_work"
+}

@@ -1,0 +1,33 @@
+# 📚 SKILL INDEX — Bộ kỹ năng làm & dựng video
+
+Kỹ năng nằm ở `skills/<tên>/SKILL.md` (muốn Claude Code tự nhận: tạo junction `.claude\skills` → `skills`, xem CLAUDE.md).
+Phiên học hằng ngày cập nhật bảng này.
+
+| Kỹ năng | Phạm vi | Version | Cập nhật | Tin cậy |
+|---|---|---|---|---|
+| video-skill-learning | Giao thức tự học hằng ngày | 1.0 | 2026-11-27 | — |
+| hook-engineering | 3–30s đầu, text hook, Viewed vs Swiped away, re-hook | 1.1 | 2026-11-30 | trung bình |
+| retention-editing | Nhịp cắt, pattern interrupt, đọc retention | 1.0 | 2026-11-27 | trung bình |
+| captions-subtitles | Phụ đề, vùng an toàn, font Việt | 1.0 | 2026-11-27 | trung bình |
+| sound-design-music | Loudness, mix, SFX, room tone, voice AI | 1.1 | 2026-11-27 | trung bình |
+| color-grading-look | Chỉnh màu, khớp màu clip AI, giao hàng Rec.709 | 1.1 | 2026-11-28 | trung bình |
+| shortform-vertical | TikTok/Shorts/Reels 9:16 | 1.0 | 2026-11-27 | trung bình |
+| ai-video-generation | Seedance/Kling/Veo/Wan/LTX, giá cloud, local 6GB, nhãn AI | 1.2 | 2026-11-28 | trung bình |
+| story-structure-scripting | Kịch bản, 3 hồi, blueprint, bài học phim AI đoạt giải | 1.1 | 2026-11-28 | trung bình |
+| thumbnail-title-packaging | Tiêu đề, thumbnail, cover, Test & Compare (A/B) | 1.1 | 2026-11-30 | trung bình |
+| auto-edit-pipeline | whisper/PhoWhisper/ffmpeg/Remotion, loudnorm 2-pass, thông số xuất YouTube | 1.2 | 2026-11-29 | trung bình |
+| pro-editing-craft | Rule of Six, continuity, J/L, 180°/30°, shutter, speed ramp | 1.0 | 2026-11-27 | cao |
+| ai-footage-realism | Làm clip AI như thật: upscale→grade→blur→grain, âm nền | 1.2 | 2026-11-29 | trung bình |
+
+## Lịch xoay vòng (trọng tâm theo ngày)
+| Thứ | Kỹ năng chính | Luôn kèm |
+|---|---|---|
+| T2 | hook-engineering + thumbnail-title-packaging | Tin mới model AI / thuật toán nền tảng |
+| T3 | retention-editing + pro-editing-craft | 〃 |
+| T4 | ai-video-generation + ai-footage-realism | 〃 |
+| T5 | sound-design-music + captions-subtitles | 〃 |
+| T6 | shortform-vertical | 〃 |
+| T7 | color-grading-look + story-structure-scripting | 〃 |
+| CN | Tổng kết tuần: rà soát mâu thuẫn, gộp trùng lặp, auto-edit-pipeline, đề xuất kỹ năng mới | — |
+
+Mục `[ưu tiên]` trong `research_queue.md` luôn được làm trước lịch.

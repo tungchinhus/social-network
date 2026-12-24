@@ -1,0 +1,52 @@
+{
+ "version": "v4",
+ "fps": 24,
+ "clipSeconds": 29.833333,
+ "totalSeconds": 33.0,
+ "blur": {"from": 20.15, "to": 23.35},
+ "items": [
+  {"kind": "title", "from": 0.0, "to": 2.5, "text": "Bắt quả tang Việt\ngiả bộ làm việc! 🕵️", "x": 540, "y": 1400, "sfx": "pop", "slam": true},
+  {"kind": "tag", "who": "nhi", "from": 0.35, "to": 2.5, "text": "Nhi xinh đẹp\nác liệt 💃\n= nguyên nhân", "x": 300, "y": 250, "sfx": "bubbles", "track": "nhi1", "tip": [-95, 10]},
+  {"kind": "tag", "who": "viet", "from": 2.5, "to": 4.75, "text": "Đương sự: Việt núp\nđẹp choai ác chiến 😎", "x": 480, "y": 1420, "sfx": "tada", "track": "viet1", "tip": [0, 145]},
+  {"kind": "talk", "who": "viet", "label": "Việt (nghĩ thầm)", "from": 4.85, "to": 9.5, "text": "Mình đang làm việc...\nhổng nhìn Nhi đâu 😇", "x": 520, "y": 1420, "sfx": "pop", "track": "viet1", "tip": [0, 95]},
+  {"kind": "talk", "who": "mc", "from": 9.65, "to": 11.95, "text": "Sự thật: nãy giờ ảnh\ngõ đúng 1 chữ \"N\" ⌨️", "x": 520, "y": 1450, "sfx": "pop", "track": "viet6", "tip": [0, 95]},
+  {"kind": "talk", "who": "viet", "from": 12.05, "to": 14.15, "text": "Ai nhìn đâu!\nTui coi màn hình mà! 😤", "x": 540, "y": 1420, "sfx": "boing", "track": "viet2", "tip": [0, 95]},
+  {"kind": "talk", "who": "mc", "from": 14.25, "to": 17.0, "text": "Màn hình tắt\nnãy giờ rồi anh ơi 🖥️", "x": 470, "y": 1420, "sfx": "boing", "track": "viet4", "tip": [0, 95]},
+  {"kind": "talk", "who": "nhi", "from": 17.5, "to": 19.55, "text": "Anh Việt\nkêu em hả? 👀", "x": 570, "y": 1120, "sfx": "bubbles", "track": "nhi2", "tip": [30, 100]},
+  {"kind": "alarm", "from": 19.65, "to": 24.4, "text": "🚨 QUẢ TANG! 🚨\nViệt đang tìm\nlỗ để chui 🕳️", "x": 540, "y": 820, "sfx": "siren"},
+  {"kind": "talk", "who": "nhi", "from": 24.5, "to": 26.1, "text": "Còn chối hả?\nPhạt chầu trà sữa! 🧋", "x": 520, "y": 1440, "sfx": "pop", "track": "nhi3", "tip": [-20, 230]},
+  {"kind": "talk", "who": "viet", "from": 26.2, "to": 28.0, "text": "Dạ em khai...\nanh bao luôn! 🏳️", "x": 540, "y": 1440, "sfx": "wahwah", "track": "viet3", "tip": [0, 100]},
+  {"kind": "talk", "who": "do", "from": 28.45, "to": 30.5, "text": "Đồng nghiệp gì kỳ,\ntui hổng quen ổng 🤦", "x": 520, "y": 1440, "sfx": "boing", "track": "do2", "tip": [0, 210]},
+  {"kind": "end", "from": 30.55, "to": 33.0, "text": "Chấm điểm diễn của Việt\n1–10, comment lẹ! 👇", "x": 540, "y": 900, "sfx": "tada"}
+ ],
+ "hearts": {"from": 0.35, "to": 2.5, "track": "nhi1"},
+ "meter": {
+  "label": "Độ giả bộ",
+  "y": 140,
+  "steps": [{"from": 4.85, "value": 30}, {"from": 12.05, "value": 60}, {"from": 17.5, "value": 99}],
+  "burstAt": 19.65,
+  "to": 20.6
+ },
+ "zooms": [
+  {"from": 2.5, "to": 4.75, "track": "viet1", "scale": 1.3},
+  {"from": 28.5, "to": 30.55, "track": "do2", "scale": 1.18}
+ ],
+ "rings": [{"from": 2.55, "to": 4.75, "track": "viet1", "radius": 135}],
+ "stickers": [
+  {"from": 6.9, "to": 9.5, "track": "viet1", "emoji": "😇", "dx": -20, "dy": -175},
+  {"from": 12.2, "to": 14.15, "track": "viet2", "emoji": "💦", "dx": 140, "dy": -90},
+  {"from": 24.75, "to": 26.08, "track": "viet5", "emoji": "😳", "dx": -10, "dy": -185}
+ ],
+ "stamps": [
+  {"from": 25.0, "to": 26.1, "text": "CHỐI!", "x": 250, "y": 430, "rotate": -14},
+  {"from": 31.2, "to": 33.0, "text": "GIẢ BỘ 100%", "x": 540, "y": 1280, "rotate": -9}
+ ],
+ "drumrolls": [{"from": 17.5, "to": 19.55}],
+ "extraSfx": [
+  {"t": 9.8, "sfx": "typing"},
+  {"t": 19.5, "sfx": "scratch"},
+  {"t": 25.0, "sfx": "stamp"},
+  {"t": 31.2, "sfx": "stamp"}
+ ],
+ "whooshes": [2.55, 4.8, 24.45, 28.5]
+}

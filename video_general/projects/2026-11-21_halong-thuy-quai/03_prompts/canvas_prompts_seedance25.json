@@ -1,0 +1,41 @@
+{
+  "project_name": "The Leviathan of Ha Long Bay",
+  "engine": "Akool Canvas",
+  "model": "Seedance 2.5",
+  "aspect_ratio": "16:9",
+  "resolution": "1080p",
+  "total_scenes": 3,
+  "reference_tags": {
+    "@man_char": "02_characters_and_assets/man_char_turnaround.png",
+    "@woman_char": "02_characters_and_assets/woman_char_turnaround.png",
+    "@sea_monster": "02_characters_and_assets/sea_monster_concept.png",
+    "@patrol_boat": "02_characters_and_assets/patrol_boat_ortho.png",
+    "@halong_env": "02_characters_and_assets/halong_environment_plate.png"
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "title": "Bình minh trên Vịnh & Điềm báo nước sâu",
+      "duration_sec": 30,
+      "camera": "Medium tracking alongside -> High crane drone sweep -> Plunge down to water surface",
+      "required_tags": ["@patrol_boat", "@halong_env", "@man_char", "@woman_char", "@sea_monster"],
+      "prompt": "Cinematic medium tracking shot moving alongside @patrol_boat speeding smoothly across turquoise emerald waters in Ha Long Bay @halong_env. Inside the boat, @man_char is steering with confidence, wearing dark navy windbreaker, wind blowing through hair. Beside him, @woman_char in sand-beige jacket smiles with awe and gazes at the towering limestone islands surrounded by morning mist. Camera smoothly cranes upward into an epic aerial drone sweep revealing the vast majestic bay, then rapidly plunges down toward the water surface behind the boat. Beneath the rippling waves, a colossal dark shadow of @sea_monster with glowing turquoise bioluminescent ridges slowly glides under the keel, causing a massive ominous whirlpool. Volumetric god rays, photorealistic 8k, Panavision anamorphic lens, IMAX cinematic aesthetic, highly consistent character appearance."
+    },
+    {
+      "scene_id": 2,
+      "title": "Thủy quái trỗi dậy & Cuộc rượt đuổi sinh tử",
+      "duration_sec": 30,
+      "camera": "Dramatic dynamic wide explosion -> Low-angle handheld cockpit tracking -> Fast pursuit chase",
+      "required_tags": ["@patrol_boat", "@sea_monster", "@man_char", "@woman_char", "@halong_env"],
+      "prompt": "Dramatic dynamic action shot, intense water explosion behind @patrol_boat. A gigantic towering @sea_monster erupts out of the ocean, roaring fiercely into the stormy sky, massive serrated tentacles thrashing furiously and sending huge tidal waves crashing forward. Massive water cascades pouring down its obsidian and emerald scaled armor. Camera cuts to a low-angle handheld tracking shot right next to the cockpit: @man_char aggressively turns the steering wheel with intense focused expression, water splashing across his face, while @woman_char clings tightly to the boat rail screaming in terror looking back at the colossal monster. @patrol_boat revs twin outboard engines, carving sharp white foam wake between towering limestone cliffs of Ha Long Bay @halong_env. Intense motion blur, splash droplets on camera lens, photorealistic CGI VFX, Hollywood blockbuster action realism, 8k resolution."
+    },
+    {
+      "scene_id": 3,
+      "title": "Né tránh xúc tu & Cửa hang thoát hiểm",
+      "duration_sec": 30,
+      "camera": "Forward leading tracking shot -> Tilt back toward cavern entrance -> Slow zoom out into mist",
+      "required_tags": ["@sea_monster", "@halong_env", "@patrol_boat", "@man_char", "@woman_char"],
+      "prompt": "High-octane obstacle avoidance tracking shot. A colossal tentacle of @sea_monster slams violently into a limestone karst of Ha Long Bay @halong_env, shattering boulders and spraying dust. @patrol_boat swerves at maximum speed, barely dodging the falling rocks, racing toward the dark entrance of a massive sea cave arch. Camera tracks smoothly ahead of the boat in a forward-facing tracking shot showing @man_char with jaw clenched pointing forward and @woman_char breathing heavily in relief. As the boat glides inside the shadowy cave, the camera slowly tilts back toward the bright cave entrance: in the turbulent water outside, @sea_monster slowly submerges beneath the foam, its ominous glowing amber eyes staring deep into the cave before vanishing into the abyss. Dark moody cinematic lighting, silhouette framing, eerie quietude, epic cinematic climax, 8k resolution."
+    }
+  ]
+}

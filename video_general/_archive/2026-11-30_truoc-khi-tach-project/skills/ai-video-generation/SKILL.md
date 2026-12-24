@@ -1,0 +1,103 @@
+---
+name: ai-video-generation
+description: Tạo video bằng model AI (Seedance, Kling, Veo, Runway, Wan, LTX) — chọn model theo shot, giữ nhất quán nhân vật, cấu trúc prompt điện ảnh, chạy local trên GPU 6GB qua ComfyUI. Dùng khi viết prompt video AI, chọn model, xử lý lỗi nhất quán/flicker.
+---
+
+# AI Video Generation
+
+## Trạng thái
+- version: 1.2 · last_updated: 2026-11-28 · confidence: trung bình (lĩnh vực thay đổi hằng tháng — ưu tiên cập nhật; giá lấy từ nguồn thứ cấp, kiểm lại trước khi mua gói)
+
+## Bức tranh model (cuối 2026 — kiểm chứng lại mỗi tuần)
+- **Không có model thắng mọi shot — chọn model theo từng shot.** Seedance mạnh về nhân vật nhất quán qua reference-to-video, Veo mạnh về thoại photoreal có âm thanh đồng bộ, Kling mạnh về chuyển động và multi-shot trong một lần sinh. (nguồn: invideo.io 07/2026)
+- Kling 4.0 ra mắt 15/10/2026: tối đa 30s một lần sinh (3.0 là 15s), tối đa 10 keyframe, Omni Reference tới 15 ảnh/video/nhân vật, 720p/1080p lúc ra mắt (10-bit HDR, nối dài 2 phút: "sắp có"). Âm thanh gốc chưa xác nhận rõ. (nguồn: kie.ai 10/2026, tech-insider.org — tin cậy: trung bình)
+- Seedance 2.5 (công bố ~07/2026): 4–30s/lượt, 480p/720p/1080p (không 4K), 24fps, nhiều tỉ lệ khung kể cả 9:16 và 21:9; reference tới 30 ảnh + 10 video + 10 audio (video ref 2–30s, tổng ≤30s); **âm thanh gốc bật mặc định** (thoại + nhạc + SFX, mono). Có trên Runway, Higgsfield, LTX Studio, Akool, Dreamina/CapCut. (nguồn: seedance25api.com 09/2026, mitte.ai 10/2026 — tin cậy: trung bình)
+- Seedance 2.5 Flash (12/11/2026): rẻ/nhanh hơn, chỉ 480p/720p, ref tới 10 ảnh + 5 video + 5 audio — hợp để thử take nháp. (nguồn: kie.ai 11/2026 — tin cậy: thấp)
+- Veo 3.1: tối đa 8s/lượt, audio gốc; có 3 bậc Standard / Fast / Lite (Lite từ 31/03/2026: 4/6/8s, 720p/1080p, 16:9 và 9:16, giá < 50% Fast). Akool báo endpoint *Preview* Veo 3.1 trên Gemini API đã tắt 22/10/2026 → dùng bản GA. (nguồn: blog.google 03/2026, invideo.io 08/2026, akool.com 10/2026 — tin cậy: trung bình)
+- Sora 2 API được báo ngừng từ 24/09/2026 → bỏ Sora khỏi pipeline. (nguồn: invideo.io 10/2026 — tin cậy: thấp, chưa kiểm bằng trang OpenAI)
+- Local/open: Wan (Alibaba), LTX-Video/LTX-2.x (Lightricks) — chạy được trên GPU tầm trung với bản lượng tử hoá.
+- **Workflow > model:** generate → so sánh → tái sử dụng → lặp. (nguồn: dev.to 2026)
+
+## Bảng giá & giới hạn cloud (11/2026 — USD/giây đầu ra, giá niêm yết API, chưa gồm thuế)
+| Model | Dài tối đa/lượt | 720p | 1080p | Audio gốc | Reference |
+|---|---|---|---|---|---|
+| Seedance 2.5 (API) | 30s | ~0.27 | ~0.46 | có, kèm giá | 30 ảnh/10 video/10 audio |
+| Seedance 2.5 (gói tháng, Higgsfield/OpenArt…) | 30s | ~0.24–0.49 hiệu dụng | — | có | như trên |
+| Kling 4.0 (API) | 30s | ~0.16 | ~0.24 | chưa rõ | 15 (Omni), 10 keyframe |
+| Kling 4.0 (app) | 30s | 10 credit/s | 15 credit/s | — | — |
+| Veo 3.1 Standard | 8s | 0.40 | 0.40 | có | ảnh khung đầu/cuối |
+| Veo 3.1 Fast | 8s | 0.10 | 0.12 | có | 〃 |
+| Veo 3.1 Lite | 8s | 0.05 | 0.08 | có | 〃 |
+(nguồn: seedance25api.com 09/2026, mitte.ai 10/2026, glbgpt.com 11/2026, kie.ai 10/2026, invideo.io 08/2026 — tin cậy: trung bình; fal tính Veo 3.1 riêng: 0.20/s không audio, 0.40/s có audio)
+- **Mẹo tiết kiệm Seedance:** ảnh và audio reference miễn phí; video reference bị tính tiền theo độ dài (tối thiểu ~5/3 thời lượng đầu ra) → khoá nhân vật bằng **ảnh**, chỉ dùng video ref khi cần chép chuyển động.
+- **Akool tính bằng credit riêng**, không quy đổi trực tiếp từ giá API → trước khi render loạt, sinh 1 clip 5s 720p rồi ghi số credit bị trừ vào `skills_lab/model_matrix.md`.
+- **Chiến lược render theo chi phí:** nháp chuyển động bằng Veo 3.1 Lite / Seedance Flash / Wan local (≤0.08 $/s) → chỉ take đã duyệt mới chạy Seedance 2.5 1080p hoặc Kling 4.0 1080p. Một phim 60s hero 1080p bằng Seedance ≈ 28 $ nếu không phải sinh lại; dự trù ×3 cho số take hỏng.
+- Shot dài một hơi (>8s, thoại liền, camera chạy) → Seedance 2.5 hoặc Kling 4.0 (30s). Shot ngắn có thoại photoreal ≤8s → Veo 3.1.
+
+## Pipeline chuẩn (6 giai đoạn của dự án + bổ sung)
+1. Ý tưởng → 2. Blueprint (logline, thời lượng, aspect, tone, 3 hồi) → 3. Storyboard keyframe → 4. Master reference sheet → 5. Turnaround nhân vật/đạo cụ → 6. Prompt điện ảnh & render → 7. Hậu kỳ.
+- **Sinh ảnh khung trước (image-first):** khoá nhân vật/bối cảnh bằng ảnh tĩnh rồi mới image-to-video → nhất quán hơn text-to-video thuần.
+- **Thử ở 720p trước,** chỉ render độ phân giải cao cho take đã duyệt. (nguồn: higgsfield.ai)
+
+## Công thức prompt shot (5 thành tố)
+```
+[Shot & chuyển động máy] + [Chủ thể @tag + hành động] + [Bối cảnh & ánh sáng] + [Động lực/vật lý] + [Continuity & look]
+```
+Ví dụ: `Low-angle tracking shot, @man_char grips the wheel as the boat banks hard left, limestone karsts in rolling fog, overcast teal light, spray and white foam trailing, maintain identical outfit and boat design, cinematic 35mm, subtle film grain`
+- Một shot = một hành động chính. Nhiều hành động → tách shot.
+- Ghi rõ ống kính/khẩu độ (24mm wide, 85mm close-up, shallow depth of field) để model hiểu bố cục.
+- Negative/tránh: chữ trong hình, tay biến dạng, đổi trang phục.
+
+## Nhất quán nhân vật
+- Reference sheet đa góc (chính diện, 45°, nghiêng, toàn thân) nền trơn.
+- Dùng cùng tag & mô tả nguyên văn cho mỗi nhân vật trong mọi prompt (copy từ `02_characters_and_assets/reference_sheet.md`).
+- Local: IPAdapter / PuLID / LoRA nhân vật trong ComfyUI.
+- Nối shot: dùng khung cuối của shot trước làm khung đầu shot sau (first/last frame).
+
+## Chạy local trên RTX 4050 6GB + 32GB RAM
+- Ưu tiên bản GGUF/FP8, độ phân giải 480–720p, 2–5s mỗi lượt, rồi upscale + nội suy khung (RIFE/FILM).
+- Bật `--lowvram` / offload CPU; đóng ứng dụng khác dùng GPU.
+- Ghi seed + workflow JSON cho mỗi take đạt để tái tạo.
+
+## Lỗi thường gặp → cách xử lý
+| Lỗi | Xử lý |
+|---|---|
+| Mặt đổi giữa các cảnh | image-first + reference cố định, giảm độ dài shot |
+| Flicker/morph | shot ngắn hơn, chuyển động máy đơn giản, grain + deflicker hậu kỳ |
+| Chuyển động "trôi" | chỉ định rõ động từ vật lý và hướng máy |
+| Lệch màu giữa model | khớp màu (color-grading-look) |
+
+## Kiến trúc khuyến nghị: hybrid cloud + GPU local (cập nhật 2026-11-27)
+Mục tiêu là hình sống động và thật nhất với RTX 4050 6GB + 32GB RAM.
+| Khâu | Chạy ở đâu | Công cụ |
+|---|---|---|
+| Kịch bản, shot list, prompt | Claude | skills story/hook/pro-editing |
+| Ảnh khung (keyframe) photoreal, nhân vật | **Local GPU** | Flux/SDXL photoreal (GGUF), IPAdapter/PuLID giữ mặt |
+| Shot chính có người (hero) | **Cloud** | Seedance 2.5 (gần footage thật nhất, nhất quán reference), Veo 3.1 (photoreal + âm thanh), Kling 4.0 (chuyển động, ổn định) |
+| B-roll, cảnh nền, bản nháp chuyển động | **Local GPU** | Wan 2.2 TI2V-5B FP8 (480p) hoặc 14B GGUF + LoRA 4-step, mỗi clip 2–3s |
+| Upscale, nội suy fps, realism pass | **Local GPU** | Real-ESRGAN/SeedVR, RIFE, tools/realism_test.py |
+| Thoại, phụ đề, nhạc/SFX, dựng, render | **Local** | TTS, faster-whisper, ffmpeg NVENC, Remotion |
+- Lý do: 6GB VRAM chạy được video local nhưng chậm và chi tiết người kém hơn model cloud. Trả tiền cloud chỉ cho các shot quan trọng nhất; mọi thứ còn lại làm local.
+- Nâng cấp sau này: GPU 16–24GB hoặc thuê GPU cloud theo giờ để chạy Wan 14B ở 720p.
+- LTX-2.x: bản đầy đủ cần VRAM lớn (khoảng 16–32GB trở lên). **Ngoại lệ (11/2026):** bản LTX-2 *distilled* GGUF Q4 + text encoder Gemma 3 12B GGUF (Q2–Q4) + ComfyUI-GGUF + KJNodes có người dùng chạy được trên RTX 3050 6GB (RAM 44GB) ở 1280×736, clip 10s, dưới ~15 phút; tác giả workflow khuyên 832×480 hoặc 960×544 cho card 6–8GB, RAM ≥32GB và page file lớn. LTX-2 có **audio đồng bộ gốc** — lựa chọn local duy nhất có tiếng. Bản mới nhất đã biết: LTX-2.3 (03/2026, kèm LTX Desktop). (nguồn: huggingface.co Kijai/LTXV2_comfy thảo luận 02/2026, wikipedia LTX-2 — tin cậy: thấp, báo cáo cộng đồng)
+- Wan 2.2: TI2V-5B là bản duy nhất ComfyUI chính thức nói vừa ~8GB nhờ offload → trên 6GB dùng GGUF (QuantStack/bullerwins, nạp bằng city96/ComfyUI-GGUF) + LoRA lightx2v 4-step; 14B (T2V/I2V A14B, 2 file high/low-noise) chỉ thử khi chấp nhận offload rất chậm. (nguồn: docs.comfy.org, dev.to 11/2026 — tin cậy: trung bình)
+- Thứ tự thử local trên máy này: (1) Wan 2.2 TI2V-5B GGUF 480p 2–3s cho B-roll; (2) LTX-2 distilled GGUF 832×480 khi cần cảnh có âm thanh nền; ghi thời gian render + VRAM đỉnh vào `skills_lab/model_matrix.md`.
+
+## Gắn nhãn AI khi đăng (11/2026)
+- **YouTube:** bắt buộc chọn "Yes" mục AI trong Studio nếu cảnh/người trông như thật mà người xem có thể nhầm; không công khai nhiều lần → có thể bị gỡ hoặc rút khỏi YPP; YouTube nói nhãn không tự làm giảm reach/kiếm tiền. (nguồn: photoroom.com 11/2026 — tin cậy: trung bình)
+- **TikTok:** từ 11/2026 siết nhãn cho nội dung AI/chỉnh sửa đáng kể (cảnh sinh mới, đổi mặt, giọng tổng hợp, kịch bản hư cấu); chỉnh màu, khử nhiễu, filter thường không cần. Không tự gắn → TikTok tự gắn nhãn kém đẹp hơn. TikTok đọc C2PA + watermark ẩn, có công cụ kiểm tra AI công khai, cho người xem hạn chế nội dung AI trong For You, và tung Likeness Detection toàn cầu (23/11/2026). Hai nguồn lệch nhau về phạm vi → cứ phim AI là gắn nhãn. (nguồn: creatornewsdesk.com 11/2026, dataconomy.com 11/2026, photoroom.com 11/2026 — tin cậy: trung bình)
+- **Meta:** quảng cáo thường tự gắn "AI info" khi phát hiện; quảng cáo chính trị/xã hội phải tự khai. (nguồn: photoroom.com 11/2026 — tin cậy: trung bình)
+- Quy tắc dự án: mọi phim AI kể chuyện → bật nhãn AI trên cả 3 nền tảng; không dùng mặt/giọng người thật khi chưa có đồng ý.
+
+## Áp dụng vào dự án này
+- `03_prompts/canvas_prompts_seedance25.json` là nơi lưu prompt chuẩn; mỗi take tốt ghi thêm `model, seed, duration, resolution, notes`.
+- Lưu bảng so sánh model theo loại shot tại `skills_lab/model_matrix.md` (tạo khi có dữ liệu thử nghiệm).
+
+## Câu hỏi mở
+- Số credit Akool thực tế cho Seedance 2.5 / Veo 3.1 / Kling 4.0 (đo bằng 1 clip 5s 720p).
+- Kling 4.0 có audio gốc không? API đã mở chưa?
+- Đo thực tế Wan 2.2 5B GGUF và LTX-2 distilled GGUF trên RTX 4050 6GB (thời gian, VRAM đỉnh).
+- Có model open mới hơn (Wan 2.5+/HunyuanVideo mới) chạy được 6GB không?
+
+## CHANGELOG
+- 1.2 (2026-11-28): thêm bảng giá/giới hạn cloud 11/2026, chi tiết Seedance 2.5 (+Flash), Kling 4.0, Veo 3.1 3 bậc, Sora API ngừng; sửa nhận định "LTX-2 không hợp 6GB" (bản distilled GGUF chạy được, tin cậy thấp); thêm mục gắn nhãn AI. Lý do: research_queue [ưu tiên].

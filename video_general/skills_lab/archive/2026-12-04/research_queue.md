@@ -1,0 +1,64 @@
+# 🔎 Research Queue
+
+Thêm câu hỏi bất kỳ lúc nào. Đánh dấu `[ưu tiên]` để phiên học sau làm trước. Gạch `~~…~~` khi xong (ghi ngày).
+
+## Đang chờ
+- [ưu tiên] Đo credit Akool thực tế cho 1 clip 5s 720p với Seedance 2.5 / Veo 3.1 / Kling 4.0 (cần người dùng chạy thử, ghi vào model_matrix.md).
+- ~~Kling 4.0: có audio gốc không~~ (2026-12-01: có, stereo — Wikipedia). Còn mở: developer API / giá khi bật audio, 4K.
+- Kiểm chứng Sora 2 API ngừng 24/09/2026 bằng trang OpenAI. (12/2026: Wikipedia dẫn OpenAI Help Center — gần xong; còn đọc trực tiếp help.openai.com)
+- Model open mới hơn Wan 2.2 / LTX-2.3 (Wan 2.5+, HunyuanVideo mới) có chạy được 6GB không. (2026-12-02: Wan3.0 chỉ cloud; MiniMax H3 base + LTX-2.5 có trọng số — còn thiếu bản GGUF/số VRAM)
+- Mức loudness thực tế các kênh Shorts lớn đang xuất.
+- Kiểu caption và hook đang hiệu quả với khán giả Việt Nam (quan sát kênh VN lớn). (2026-12-02: vẫn chưa có nguồn dữ liệu; đã chốt chuẩn phụ đề Việt theo Netflix + vùng an toàn)
+- Retention 3s chính thức / khuyến nghị creative mới nhất của YouTube Shorts, TikTok, Reels. (11/2026: đã có TikTok 3s/6s + YouTube Viewed vs Swiped away + luật nội dung gốc Instagram; còn thiếu số retention Reels và ngưỡng số)
+- Tin mới cần kiểm chứng bằng trang chính thức (11/2026, nguồn thứ cấp): Gemini Omni 1.2 Flash (Google, 05/11/2026, 3–15s, audio gốc, ~0.07 $/s 720p); Kling 4.0 có audio stereo gốc + 4K/HDR qua API (19/11); MiniMax H3 bản 768p mở trọng số; LTX-2.5 mở trọng số; Wan 3.0 chỉ cloud (bản tải được mới nhất vẫn Wan 2.2). → cập nhật ai-video-generation phiên T4. (2026-12-01: đã ghi Gemini Omni 1.2 Flash, Kling 4.0 audio/4K, LTX-2.5 vào ai-video-generation 1.3; còn mở: MiniMax H3 768p, Wan 3.0, trang chính thức của Google) (2026-12-02: Wan3.0 xác nhận bằng alibabacloud.com — chỉ cloud; MiniMax H3 ghi theo magichour; Google Flow ngừng Veo 3.1 Fast/Quality 05/12 xác nhận bằng support.google.com. Còn mở: trang chính thức Gemini Omni 1.2 Flash, mâu thuẫn MiniMax H3 768p vs 2K)
+- MiniMax H3 768p / LTX-2.5 open weights: có bản GGUF/quant chạy được RTX 4050 6GB không.
+- Đọc nguồn gốc phân tích "35 tỷ view Shorts" (Nate Black) về độ dài 13s/60s.
+- Ghi kết quả Test & Compare của từng video dài vào learning_log (cần người dùng đăng video).
+- Mẫu cắt (cutting patterns) theo niche: phim AI kể chuyện, giáo dục, review.
+- Xu hướng thumbnail & look màu của các kênh phim AI nổi bật cuối 2026 (11/2026: chưa có nguồn dữ liệu về look — cần quan sát trực tiếp kênh).
+- Xem trực tiếp *The Well* / *A Face Only A Mother Could Love* (Runway gallery) để phân tích nhịp dựng + look màu.
+- Kiểm chứng tác động gamma 2.2 vs 2.4 khi xuất cho YouTube trên điện thoại bằng bản thử trong dự án.
+- Quy định gắn nhãn AI: đọc trang chính thức TikTok/YouTube/Meta để chốt phạm vi organic (nguồn thứ cấp đang lệch nhau).
+
+- ~~Đối chiếu quy trình ai-footage-realism với nguồn độc lập~~ (2026-12-02: colorist Frame.io xác nhận blur → grain). Còn mở: nguồn VFX về lens distortion/halation cho clip AI.
+- Upscaler + nội suy khung local tốt nhất cho 6GB VRAM (Real-ESRGAN, SeedVR, RIFE, FILM). (2026-12-02: đã ghi cấu hình SeedVR2 3B GGUF + BlockSwap; cần người dùng đo thực tế; RIFE/FILM chưa nghiên cứu)
+- A/B ASR tiếng Việt trên audio thoại dự án: large-v3 vs large-v3-turbo vs PhoWhisper-large-ct2 (WER tự chấm trên 2–3 phút, thời gian, VRAM; ghi vào learning_log). (11/2026)
+- Phiên bản faster-whisper mới nhất + ngày (GitHub releases bị chặn khi đọc; thử pypi.org).
+- Kiểm tra bản ffmpeg trên máy có filter whisper không; nếu không, có nên dùng bản BtbN win64-gpl.
+- Remotion @remotion/effects: thử grain/halation trong Remotion so với lượt ffmpeg (chất lượng, thời gian render trên laptop).
+
+- ~~Hợp nhất mốc re-hook đang lệch nhau~~ (2026-12-01: thống nhất ở retention-editing 1.1 mục 7)
+- MAGI-2 (Sand AI, 24/11/2026): theo dõi ngày phát hành trọng số + bản quant có chạy 6GB không.
+- A/B grain sau khi YouTube nén: cùng clip 10s xuất 1080p vs 4K (upscale trước grain) → so trên điện thoại. (12/2026)
+- Seedance 2.5 có 4K gốc (trang ByteDance) hay chỉ upscale của nền tảng (Magic Hour ghi 4K từ 19/11/2026)?
+- Xuất Shorts có grain: Shorts có được cấp VP9/AV1 bitrate cao khi tải lên 4K dọc không?
+- Benchmark % xem trung bình theo độ dài có công bố mẫu/phương pháp (vidIQ, Lenos không công bố dữ liệu).
+- DaVinci Resolve 21.1/21.2 AI assistant làm được gì cho dựng (đọc release note chính thức Blackmagic).
+- Cấu trúc kịch bản unboxing / review sản phẩm dạng ngắn (cho video khui kiện nước hoa).
+- Quy trình viết của Veritasium / Johnny Harris từ nguồn phỏng vấn gốc (11/2026: mới thấy tóm tắt podcast).
+- Đọc trang chính thức YouTube về cách đếm view Shorts (thread 333869549 không tải được nội dung).
+- Luật nội dung gốc / không gốc của TikTok và YouTube Shorts (đã có Instagram).
+- Đọc trực tiếp Meta Ads Guide (facebook.com/business/ads-guide, Reels) để xác nhận vùng an toàn 14%/35%/6% gộp từ 03/2026; mở overlay PNG dọc của YouTube để đo số px cho Shorts. (12/2026)
+- Tốc độ đọc phù hợp cho caption kiểu karaoke 1–4 từ trên Shorts (Netflix 17 ký tự/giây chỉ áp cho phụ đề 1–2 dòng). (12/2026)
+- Đọc release note chính thức Adobe cho Premiere 27.0 (helpx.adobe.com quá dài, chưa tới phần release). (12/2026)
+
+- Nguồn thực hành tiếng Việt về miếng hài, tung hứng (nhóm hài, kênh hài lớn). (11/2026: phỏng vấn tìm được chỉ nói chung; advertisingvietnam.com về Saigon Tếu trả 403)
+- A/B nhịp ngắt trước câu chốt trên video của dự án (hai nghiên cứu cho kết quả khác hướng; cần đọc toàn văn).
+- Đọc trang gốc về tag/callback (backstage.com trả 403) và nghiên cứu trêu đùa 2025 (springer yêu cầu đăng nhập).
+
+## Ý tưởng cho auto_edit (chỉ đề xuất, không tự sửa code)
+- realism_pass.py: chuỗi upscale → grade → blur nhẹ → grain cho 04_raw_generations/.
+- J/L-cut tự động trong Remotion (audio vào trước video 8–15 frame ở chỗ chuyển cảnh).
+- Preset xuất YouTube (GOP nửa fps, 2 B-frame, closed GOP) trong build.py.
+- Reframe 16:9 → 9:16 tự động bằng tracking chủ thể.
+- Bước QC tự động: blackdetect/freezedetect/ebur128 trước khi xuất.
+- Captions.tsx: chuyển sang `createTikTokStyleCaptions` với `breakOnSilenceAfterMilliseconds: 250`, cờ `pageBreakAfter` trước câu chốt, và kiểm hộp an toàn x 120–900 / y 270–1250 (captions-subtitles 1.1).
+- Loudnorm 2-pass ở cuối make_music.py (lệnh mẫu đã có trong auto-edit-pipeline 1.2, nhớ `-ar 48000`).
+- Tham số `--asr-model` trong bước transcribe để A/B large-v3 / turbo / PhoWhisper.
+
+## Đã xong
+- ~~Rà soát mâu thuẫn tuần 1~~ (2026-11-29: sửa lệnh ffmpeg ai-footage-realism; sửa version trong SKILL_INDEX)
+- ~~Phân tích cấu trúc phim ngắn AI đạt giải (phần kịch bản)~~ (2026-11-28 — phần nhịp dựng còn mở ở trên)
+- ~~Giá, thời lượng, reference Seedance 2.5 vs Kling 4.0 vs Veo~~ (2026-11-28, trừ credit Akool)
+- ~~Model video local cho 6GB VRAM: Wan 2.2 5B GGUF, LTX-2 distilled GGUF~~ (2026-11-28, chưa đo thực tế)
+- ~~Quy định gắn nhãn AI YouTube/TikTok/Meta (bản tóm tắt)~~ (2026-11-28)

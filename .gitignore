@@ -1,0 +1,53 @@
+# Bí mật
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credential*
+service-account*.json
+*token*.json
+!**/tokenizer.json
+# Cấu hình riêng của máy (chỉ commit bản *.example.json / *.mock.json)
+video_general/tools/gemini_config.json
+video_general/tools/.gemini_state.json
+video_general/tools/orders/config.json
+
+# Phụ thuộc và cache
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Model, gói nén, file tạm
+models/
+*.bin
+*.safetensors
+*.gguf
+*.zip
+*.tmp
+video_general/_dong_goi/
+
+# Media và kết quả sinh ra (nặng, có người thật)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+work/
+_orders_test/
+_e2e_test/
+
+# File rỗng, không thuộc dự án này
+video_general/phu-troi-station-zones.ts

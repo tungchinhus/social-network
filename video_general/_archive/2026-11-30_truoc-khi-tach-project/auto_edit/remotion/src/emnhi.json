@@ -1,0 +1,24 @@
+{
+ "fps": 24,
+ "clipSeconds": 29.833333,
+ "totalSeconds": 33.0,
+ "blur": {"from": 20.15, "to": 23.35},
+ "items": [
+  {"kind": "title", "from": 0.0, "to": 2.5, "text": "Biến căng! 🚨\nNhi vừa xuất hiện", "x": 540, "y": 1400, "sfx": "pop"},
+  {"kind": "tag", "who": "nhi", "from": 0.35, "to": 2.5, "text": "Nhi xinh đẹp\nác liệt 💃", "x": 300, "y": 230, "sfx": "bubbles", "track": "nhi1", "tip": [-95, 10]},
+  {"kind": "tag", "who": "viet", "from": 2.5, "to": 4.75, "text": "Việt núp đẹp choai\nác chiến 😎", "x": 480, "y": 1420, "sfx": "tada", "track": "viet1", "tip": [0, 95]},
+  {"kind": "talk", "who": "viet", "from": 4.85, "to": 7.0, "text": "Ủa alo, sao tim anh\nđánh lô tô vầy nè? 💓", "x": 500, "y": 1420, "sfx": "pop", "track": "viet1", "tip": [0, 95]},
+  {"kind": "talk", "who": "viet", "from": 7.05, "to": 9.55, "text": "Nhi ơiii~ máy anh treo,\ntim anh cũng treo luôn!", "x": 540, "y": 1420, "sfx": "boing", "track": "viet1", "tip": [0, 95]},
+  {"kind": "talk", "who": "nhi", "from": 9.65, "to": 11.95, "text": "Treo hả? Tắt đi\nmở lại là hết à anh! 🔌", "x": 450, "y": 200, "sfx": "pop", "offscreen": true},
+  {"kind": "talk", "who": "viet", "from": 12.05, "to": 14.15, "text": "Hông, phải em\nkhởi động giùm mới chịu! 🥺", "x": 540, "y": 1420, "sfx": "boing", "track": "viet2", "tip": [0, 95]},
+  {"kind": "talk", "who": "do", "from": 14.25, "to": 17.0, "text": "Trời đất, thính gì\nmặn như nước mắm! 😆", "x": 470, "y": 1090, "sfx": "bubbles", "track": "do1", "tip": [-50, 140]},
+  {"kind": "talk", "who": "nhi", "from": 17.5, "to": 19.55, "text": "Núp chi kỹ, lòi cái đuôi\nthả thính kìa! 👀", "x": 570, "y": 1120, "sfx": "boing", "track": "nhi2", "tip": [30, 100]},
+  {"kind": "alarm", "from": 19.65, "to": 24.4, "text": "Á á á! 🚨\nLộ rồi,\nchạy lẹ! 🏃💨", "x": 540, "y": 820, "sfx": "siren"},
+  {"kind": "talk", "who": "nhi", "from": 24.45, "to": 26.15, "text": "Muốn mời trà sữa hả?\nBốc số nha anh! 💅", "x": 520, "y": 1440, "sfx": "pop", "track": "nhi3", "tip": [-20, 230]},
+  {"kind": "talk", "who": "viet", "from": 26.2, "to": 28.0, "text": "Anh bao nguyên quán,\nkhỏi bốc! 😎🧋", "x": 540, "y": 1440, "sfx": "boing", "track": "viet3", "tip": [0, 100]},
+  {"kind": "talk", "who": "do", "from": 28.45, "to": 30.5, "text": "Thôi xong,\ncuối tháng ăn mì gói! 🤯", "x": 520, "y": 1440, "sfx": "boing", "track": "do2", "tip": [0, 210]},
+  {"kind": "end", "from": 30.55, "to": 33.0, "text": "Team NHI hay team VIỆT?\nComment lẹ! 👇", "x": 540, "y": 900, "sfx": "tada"}
+ ],
+ "hearts": {"from": 0.35, "to": 2.5, "track": "nhi1"},
+ "whooshes": [4.8, 19.6, 24.45]
+}

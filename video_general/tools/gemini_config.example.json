@@ -1,0 +1,9 @@
+{
+  "models": [],
+  "rpm": 8,
+  "rpd": 0,
+  "temperature": 0.7,
+  "max_output_tokens": 8192,
+  "timeout": 180,
+  "_ghi_chu": "Chép thành gemini_config.json. Điền models theo kết quả `python tools/gemini_client.py --list-models` (model chính trước, dự phòng sau). Hạn mức miễn phí xem ở aistudio.google.com/rate-limit; đặt rpm thấp hơn số đó. Gói miễn phí: Google có thể dùng nội dung để cải thiện sản phẩm — không gửi dữ liệu khách."
+}

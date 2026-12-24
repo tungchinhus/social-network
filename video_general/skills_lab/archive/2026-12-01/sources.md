@@ -1,0 +1,127 @@
+# 🔗 Sources
+
+Định dạng: `- [Tiêu đề](URL) — domain, tháng/năm — dùng cho: <kỹ năng> — tin cậy`
+
+## Nguồn ưu tiên theo dõi
+- YouTube Official Blog / Creator Insider / YouTube Creators channel
+- TikTok for Business — Creative best practices; TikTok Newsroom
+- Meta for Creators (Reels)
+- Trang chính thức model: ByteDance Seed (Seedance), Kling AI, Google DeepMind Veo, Alibaba Wan, Lightricks LTX, Runway
+- Remotion docs & changelog; ComfyUI release notes; ffmpeg docs
+- Báo cáo dữ liệu: OpusClip blog, vidIQ, Tubular, HubSpot
+
+## Đã dùng
+- [Advanced retention editing](https://air.io/en/youtube-hacks/advanced-retention-editing-cutting-patterns-that-keep-viewers-past-minute-8) — air.io, 2026 — retention-editing — trung bình
+- [What Is Retention Editing](https://air.io/en/youtube-glossary/what-is-retention-editing) — air.io, 10/2026 — retention-editing — trung bình
+- [YouTube Audience Retention](https://dreamina.capcut.com/ai-video/youtube-audience-retention) — capcut, 09/2026 — retention-editing — trung bình
+- [50 Video Editing Tips (13.5M clips)](https://www.opus.pro/blog/video-editing-tips) — opus.pro, 06/2026 — sound-design, retention — trung bình
+- [Audience retention on YouTube](https://www.descript.com/blog/article/audience-retention-on-youtube) — descript — hook, retention — trung bình
+- [Short-form hook patterns](https://www.capcut.com/create/short-form-video-hooks-first-3-second-patterns) — capcut, 06/2026 — hook — trung bình
+- [10 Best Video Hooks 2026](https://vidico.com/news/best-video-hooks/) — vidico, 10/2026 — hook — trung bình
+- [TikTok 3 Second Rule](https://teleprompter.com/blog/tiktok-3-second-rule) — teleprompter.com, 06/2026 — shortform — trung bình
+- [Text-to-video AI models](https://invideo.io/blog/text-to-video-ai-models/) — invideo, 2026 — ai-video-generation — trung bình
+- [AI video all-in-one platforms](https://higgsfield.ai/blog/how-to-generate-ai-video-all-in-one-platforms) — higgsfield, 2026 — ai-video-generation — trung bình
+- [How to Make an AI Video (Kling 4.0)](https://tech-insider.org/?p=41079) — tech-insider, 2026 — ai-video-generation — trung bình
+- [6 Rules for Good Cutting — Walter Murch](https://nofilmschool.com/2016/11/6-rules-good-cutting-according-oscar-winning-editor-walter-murch) — nofilmschool — pro-editing-craft — cao
+- [Walter Murch Rule of Six](https://www.studiobinder.com/blog/walter-murch-rule-of-six/) — studiobinder — pro-editing-craft — cao
+- [Walter Murch: how to edit film](https://www.premiumbeat.com/blog/walter-murch-how-to-edit-film) — premiumbeat — pro-editing-craft — cao
+- [What is continuity editing](https://www.studiobinder.com/blog/what-is-continuity-editing/) — studiobinder — pro-editing-craft — cao
+- [5 fundamental editing techniques](https://editshare.com/post/5-fundamental-editing-techniques/) — editshare — pro-editing-craft — cao
+- [What is continuity editing in film](https://www.adobe.com/creativecloud/video/hub/ideas/what-is-continuity-editing-in-film) — adobe — pro-editing-craft — cao
+- [180-degree rule](https://www.adobe.com/creativecloud/video/discover/what-is-the-180-degree-rule) — adobe — pro-editing-craft — cao
+- [When to break the 180-degree rule](https://blog.frame.io/2016/08/01/180-degree-rule-and-when-to-break-it/) — frame.io — pro-editing-craft — cao
+- [30-degree rule](https://en.wikipedia.com/wiki/30-degree_rule) — wikipedia — pro-editing-craft — trung bình
+- [Editing techniques guide](https://artlist.io/blog/editing-techniques) — artlist — pro-editing-craft — trung bình
+- [Frame rate](https://www.adobe.com/creativecloud/video/discover/frame-rate) — adobe — pro-editing-craft — cao
+- [The 180° shutter angle rule](https://www.provideocoalition.com/the-180-shutter-angle-rule-is-broken/amp/) — provideocoalition — pro-editing-craft — cao
+- [Red Bull Media House technical guidelines](https://productionpartnerportal.redbull.com/journey/pre-production/technical-guidelines) — redbull — pro-editing-craft — cao
+- [Mixing frame rates in Resolve pt.3](https://blog.frame.io/2019/10/17/mixed-frame-rates-part-3/) — frame.io — pro-editing-craft — cao
+- [Slow motion in Resolve](https://motionarray.com/learn/davinci-resolve/davinci-resolve-slow-motion/) — motionarray — pro-editing-craft — trung bình
+- [Speed ramping & frame interpolation in Resolve](https://photography.tutsplus.com/tutorials/how-to-do-slow-motion-speed-ramping-frame-interpolation-in-davinci-resolve--cms-107659) — tutsplus — pro-editing-craft — trung bình
+- [Room tone](https://workflow.frame.io/guide/roomtone) — frame.io workflow guide — sound-design-music — cao
+- [Dialogue editor](https://vfs.edu/node/8663) — Vancouver Film School — sound-design-music — cao
+- [The art of sound mixing](https://nhtraining.syr.edu/the-art-of-sound-mixing/) — Syracuse Univ. — sound-design-music — cao
+- [Dialogue editing techniques](https://pixflow.net/blog/dialogue-editing-techniques-post-production) — pixflow — sound-design-music — trung bình
+- [YouTube recommended upload encoding settings](https://support.google.com/youtube/answer/1722171) — YouTube Help — auto-edit-pipeline — cao
+- [AI video post-production](https://invideo.io/blog/ai-video-post-production/) — invideo, 07/2026 — ai-footage-realism — trung bình (nhà bán công cụ)
+- [Correct post order for AI video](https://invideo.io/faq/what-is-the-correct-post-production-order-for-ai/) — invideo, 07/2026 — ai-footage-realism — trung bình
+- [Make AI video look realistic](https://invideo.io/faq/how-do-you-make-ai-generated-video-look-more-realistic/) — invideo, 07/2026 — ai-footage-realism — trung bình
+- [Best post workflow for AI short films](https://invideo.io/faq/what-is-the-best-post-production-workflow-for-ai/) — invideo, 07/2026 — ai-footage-realism — trung bình
+- [What Is Seedance 2.5? Specs, Limits and Real Prices](https://seedance25api.com/blog/what-is-seedance-2-5) — seedance25api.com, 09/2026 — ai-video-generation — trung bình
+- [Seedance 2.5 pricing: 7 platforms compared](https://mitte.ai/blog/seedance-25-pricing-7-platforms-compared-october-2026) — mitte.ai, 10/2026 — ai-video-generation — trung bình
+- [Kling 4.0 release: 30s clips, keyframes, pricing](https://kie.ai/blog/kling-4-0-release-analysis-30-second-clips-keyframes-pricing) — kie.ai, 10/2026 — ai-video-generation — trung bình
+- [Kling 4.0 pricing: plans, credits and API status](https://www.glbgpt.com/hub/kling-4-0-pricing/) — glbgpt.com, 11/2026 — ai-video-generation — trung bình
+- [AI video model pricing, normalized](https://invideo.io/blog/ai-video-model-pricing) — invideo, 08/2026 (sửa 10/2026) — ai-video-generation — trung bình
+- [Build with Veo 3.1 Lite](https://blog.google/innovation-and-ai/technology/ai/veo-3-1-lite/) — blog.google, 03/2026 — ai-video-generation — cao
+- [Google Veo 3.1 cost guide](https://akool.com/blog-posts/google-veo-3-1-cost-guide) — akool.com, 10/2026 — ai-video-generation — trung bình
+- [ComfyUI Wan 2.2 tutorial](https://docs.comfy.org/tutorials/video/wan/wan2_2) — docs.comfy.org — ai-video-generation — cao
+- [Run Wan 2.2 in ComfyUI with 8GB VRAM](https://dev.to/aitechtutorials/run-wan-22-in-comfyui-with-just-8gb-vram-full-image-to-video-ai-workflow-2gb6) — dev.to, 11/2026 — ai-video-generation — thấp
+- [LTX-2](https://en.wikipedia.org/wiki/LTX-2) — wikipedia, 04/2026 — ai-video-generation — trung bình
+- [Kijai/LTXV2_comfy low-VRAM discussion #32](https://huggingface.co/Kijai/LTXV2_comfy/discussions/32) — huggingface, 02/2026 — ai-video-generation — thấp
+- [TikTok rolls out deepfake likeness detection worldwide](https://dataconomy.com/2026/11/23/tiktok-rolls-out-deepfake-likeness-detection-tool-worldwide) — dataconomy, 11/2026 — ai-video-generation, shortform — trung bình
+- [TikTok's new AI disclosure rules](https://www.creatornewsdesk.com/influencers/tiktoks-new-ai-disclosure-rules-what-creators-must-label-now/) — creatornewsdesk, 11/2026 — ai-video-generation, shortform — trung bình
+- [AI video ad disclosure rules: Meta, TikTok & YouTube](https://www.photoroom.com/blog/label-ai-generated-video-ads) — photoroom, 11/2026 — ai-video-generation, shortform — trung bình
+- [DaVinci Resolve 21.1 press release](https://www.blackmagicdesign.com/media/partial/release/20260908-03) — blackmagicdesign.com, 09/2026 — color-grading-look — cao
+- [Blackmagic releases DaVinci Resolve 21.0](https://www.cgchannel.com/2026/06/blackmagic-design-releases-davinci-resolve-21-0/) — cgchannel, 06/2026 — color-grading-look — cao
+- [How to color match AI video clips](https://hackernoon.com/how-to-color-match-ai-video-clips-when-every-model-grades-differently) — hackernoon, 07/2026 — color-grading-look — trung bình (tác giả bán công cụ)
+- [Color mismatch makes AI video look fake](https://hackernoon.com/color-mismatch-is-why-your-ai-generated-video-looks-fake-next-to-real-footage) — hackernoon, 08/2026 — color-grading-look — trung bình
+- [Grading for mixed delivery](https://blog.frame.io/2019/10/14/grading-mixed-delivery/) — frame.io (Cullen Kelly), 2019/sửa 12/2023 — color-grading-look — cao
+- [Color grading for YouTube 2026](https://1of10.com/blog/color-grading-for-youtube/) — 1of10, 10/2026 — color-grading-look — trung bình
+- [AI for Good Film Festival 2026 winners](https://aiforgood.itu.int/plastic-erosion-wins-the-ai-for-good-film-festival-2026-with-utility-and-the-homo-sapiens-family-taking-second-and-third/) — ITU, 07/2026 — story-structure-scripting — cao
+- [AIMA London 2026 winners](https://www.screenweaver.ai/blog/aima-london-2026-winners-ai-movie-awards) — screenweaver, 11/2026 — story-structure-scripting — trung bình (nhà bán công cụ)
+- [Best AI short films of 2026](https://blog.designhero.tv/best-ai-short-films-2026/) — designhero.tv, 11/2026 — story-structure-scripting — trung bình
+- [AI short film examples and lessons](https://dramapilot.com/blog/ai-short-film-examples) — dramapilot, 10/2026 — story-structure-scripting — thấp (tác giả không xem phim)
+- [Shortest AI Film Festival 2026 recap](https://www.forward-festival.com/article/recap-shortest-ai-film-festival-2026) — forward-festival — story-structure-scripting — trung bình
+- [The Last Span wins best story at Astana](http://www.ecns.cn/cns-wire/2026-10-08/detail-ihfkxmcz6611434.shtml) — ecns.cn, 10/2026 — story-structure-scripting — trung bình
+- [FFmpeg 8.0 part 1: Whisper native transcription](https://www.rendi.dev/blog/ffmpeg-8-0-part-1-using-whisper-for-native-video-transcription-in-ffmpeg) — rendi.dev, 11/2025 — auto-edit-pipeline — cao
+- [FFmpeg 8.1 whisper filter reference](https://ayosec.github.io/ffmpeg-filters-docs/8.1/Filters/Audio/whisper.html) — tài liệu FFmpeg (bản mirror), 2026 — auto-edit-pipeline — cao
+- [faster-whisper README & benchmark](https://github.com/SYSTRAN/faster-whisper) — SYSTRAN, đọc 11/2026 — auto-edit-pipeline — cao
+- [whisper-large-v3-turbo model card](https://huggingface.co/openai/whisper-large-v3-turbo) — OpenAI/HF — auto-edit-pipeline — cao
+- [PhoWhisper: ASR for Vietnamese](https://arxiv.org/abs/2406.02555) — VinAI, arXiv 03/2024 (ICLR Tiny Papers) — auto-edit-pipeline, captions-subtitles — trung bình
+- [PhoWhisper-large CT2 (community)](https://huggingface.co/kiendt/PhoWhisper-large-ct2) — HF cộng đồng — auto-edit-pipeline — thấp
+- [EraX-WoW-Turbo V1.1 CT2](https://huggingface.co/erax-ai/EraX-WoW-Turbo-V1.1-CT2) — erax-ai, 2025 — auto-edit-pipeline — thấp (chưa có WER)
+- [Two-pass loudness normalization with loudnorm](https://dev.to/masonwritescode/two-pass-loudness-normalization-with-ffmpeg-loudnorm-the-right-way-1nm3) — dev.to, 2026 — auto-edit-pipeline, sound-design-music — cao
+- [Remotion blog: programmatically, interactively, agentically](https://www.remotion.dev/blog/make-videos-programmatically-interactively-and-agentically) — remotion.dev, 11/2026 — auto-edit-pipeline — cao
+- [Remotion pricing](https://www.remotion.dev/pricing) — remotion.dev, 11/2026 — auto-edit-pipeline — cao
+- [Remotion ships 50 video effects](https://alphasignal.ai/news/remotion-ships-50-video-effects-react-developers-can-control-with-ai.md) — alphasignal, 06/2026 — auto-edit-pipeline — trung bình
+- [CapCut World London 2026](https://www.capcut.com/newsroom/capcut-world-london) — capcut.com newsroom, 11/2026 — auto-edit-pipeline, ai-video-generation — cao
+- [A/B test titles & thumbnails (YouTube Help)](https://support.google.com/youtube/answer/16391400) — YouTube chính thức, đọc 11/2026 — thumbnail-title-packaging, hook-engineering — cao
+- [YouTube title A/B testing rolls out globally](https://www.searchenginejournal.com/youtube-title-a-b-testing-rolls-out-globally-to-creators/562571/) — searchenginejournal, 12/2025 — thumbnail-title-packaging — cao
+- [How does the YouTube Shorts algorithm work in 2026](https://vidiq.com/blog/post/youtube-shorts-algorithm/) — vidIQ, cập nhật 10/2026 — hook-engineering, shortform-vertical — trung bình
+- [YouTube Trends 2026 (799,718 videos)](https://metricool.com/youtube-trends/) — Metricool, 07/2026 — hook-engineering, thumbnail-title-packaging, shortform-vertical — trung bình
+- [YouTube thumbnail study (500 breakout videos)](https://vidiq.com/research/youtube-thumbnail-study/) — vidIQ Research, 07/2026 — thumbnail-title-packaging — trung bình (vendor, mô tả không nhân quả)
+- [Do faces help YouTube thumbnails? (1of10 data)](https://www.searchenginejournal.com/do-faces-help-youtube-thumbnails-heres-what-the-data-says/563944/) — searchenginejournal, 12/2025 — thumbnail-title-packaging — trung bình
+- [TikTok creative best practices for performance ads](https://ads.tiktok.com/help/article/creative-best-practices?lang=en) — TikTok for Business, cập nhật 06/2025 — hook-engineering, shortform-vertical — cao (cho quảng cáo)
+- [Best AI video models Nov 2026 by price per second](https://www.teamday.ai/blog/best-ai-video-models-2026) — teamday.ai, cập nhật 28/11/2026 — ai-video-generation — trung bình
+- [Best AI video generators: Kling 4, Veo 3.1, Sora shutdown](https://shattered.io/best-ai-video-generators-kling-4-veo-3-1-sora-shutdown-2026/) — shattered.io, 10–11/2026 — ai-video-generation — thấp–trung bình
+- [Best AI video models 2026, Q4 update](https://x-rush.ai/en/blog/best-ai-video-models-2026) — x-rush.ai, 10/2026 — ai-video-generation — thấp–trung bình
+- [Our video process](https://kurzgesagt.org/youtube/) — kurzgesagt.org, đọc 11/2026 — story-structure-scripting — cao
+- [How to Succeed in MrBeast Production (tóm tắt tài liệu rò rỉ)](https://feeds.simonwillison.net/2024/Sep/15/how-to-succeed-in-mrbeast-production/) — simonwillison.net, 09/2024 — story-structure-scripting — trung bình
+- [MrBeast production manual (tóm tắt, mốc phút 3 và 6)](https://gigazine.net/gsc_news/en/20240917-mrbeast-youtube-production) — GIGAZINE, 09/2024 — story-structure-scripting — thấp–trung bình
+- [Trey Parker & Matt Stone storytelling](https://thehustle.co/storytelling-secrets-netted-matt-stone-trey-parker-600-million) — thehustle.co, 03/2024 — story-structure-scripting — cao
+- [How to write sketch comedy](https://nofilmschool.com/how-to-write-sketch-comedy) — nofilmschool, 02/2025 — story-structure-scripting — trung bình
+- [10 sketch writing tips](https://www.finaldraft.com/blog/10-sketch-writing-tips-on-writing-from-sketch-masters) — finaldraft.com, 09/2025 — story-structure-scripting — trung bình
+- [Using the Game of the scene](https://scriptmag.com/features/improvising-screenplays-finding-funny-screenplay-using-game-scene) — scriptmag, 12/2013 — story-structure-scripting — trung bình
+- [AI filmmaking workflow 2026](https://journal.everypixel.com/ai-filmmaking-workflow-2026) — everypixel, 11/2026 — story-structure-scripting, ai-video-generation — trung bình (bên bán công cụ)
+- [AI short film workflow](https://invideo.io/faq/what-is-the-best-ai-workflow-for-producing-a-short-film/) — invideo, 2026 — story-structure-scripting — thấp (chỉ đọc qua tóm tắt tìm kiếm)
+- [Mẫu kịch bản video ngắn](https://amis.misa.vn/123767/mau-kich-ban-video-ngan/) — MISA AMIS, 11/2026 — shortform-vertical — trung bình–thấp (blog công cụ, trang bị cắt khi đọc)
+- [Three-minute YouTube Shorts](https://support.google.com/youtube/answer/15424877) — YouTube Help, đọc 11/2026 — shortform-vertical — cao
+- [Shorts content analytics tips](https://support.google.com/youtube/answer/12942217) — YouTube Help, đọc 11/2026 — shortform-vertical — cao
+- [A change to how we count views on Shorts](https://support.google.com/youtube/thread/333869549) — YouTube Community, 2025 — shortform-vertical — trung bình (chỉ đọc qua tóm tắt tìm kiếm)
+- [Rewarding original creators on Instagram](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram) — Instagram for Creators, 04/2026 — shortform-vertical — cao
+- [Instagram chief shares algorithm insights](https://www.socialmediatoday.com/news/instagram-chief-shares-algorithm-insights-and-posting-tips/831326/) — socialmediatoday, 09/2026 — shortform-vertical — trung bình
+- [Benign violation theory (opinion)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4466698) — Warren & McGraw, PNAS 06/2015 — comedy-writing — trung bình
+- [Teasing in hierarchical and intimate relations](https://greatergood.berkeley.edu/dacherkeltner/docs/keltner.teasing.jpsp.1998.pdf) — Keltner et al., JPSP 1998 — comedy-writing — trung bình
+- [The elements of comedic surprise](https://toastmasters.org/magazine/magazine-issues/2026/june/the-elements-of-comedic-surprise) — toastmasters.org, 06/2026 — comedy-writing — trung bình
+- [Jenny Hagel: how to write good jokes](https://magazine.northwestern.edu/voices/jenny-hagel-gives-advice-how-to-write-good-jokes) — Northwestern Magazine, đông 2026 — comedy-writing — trung bình
+- [How to fix a broken joke](https://scriptmag.com/features/comedy-writing-fix-broken-joke) — scriptmag (Evan Smith), 09/2017 — comedy-writing — trung bình
+- [How the internet changed news, according to The Onion](https://www.freethink.com/culture/how-the-internet-changed-news-according-to-the-onion) — freethink, 07/2024 — comedy-writing — trung bình
+- [Editing tricks for funny, fast-paced videos](https://air.io/en/youtube-hacks/editing-tricks-for-fast-paced-funny-videos) — air.io, 08/2025 — comedy-writing — trung bình (bên bán dịch vụ)
+- [Edit a comedy clip and make your jokes land](https://descript.com/blog/article/learn-how-to-edit-a-comedy-clip-and-make-your-jokes-land) — Descript, 07/2026 — comedy-writing — trung bình (bên bán công cụ)
+- [Timing in the performance of jokes](https://www.degruyterbrill.com/document/doi/10.1515/HUMR.2011.015/pdf?lang=en) — Attardo & Pickering, Humor 2011 — comedy-writing — thấp (chỉ đọc qua tóm tắt tìm kiếm)
+- [Talk-show timing study](https://ppyyqq.github.io/static/publications/cogsci26_talkshow/paper.pdf) — Ma et al., CogSci 2026 — comedy-writing — thấp (chỉ đọc qua tóm tắt tìm kiếm)
+- [Safety and Civility (Community Guidelines)](https://www.tiktok.com/community-guidelines/en/safety-civility) — TikTok, hiệu lực 24/09/2026 — comedy-writing, shortform-vertical — cao
+- [Một số kiểu chơi chữ trong tiếng Việt ngày nay](https://vjol.info.vn/NNDS/article/download/16358/14648) — Lê Bá Miên, Ngôn ngữ & Đời sống 2012 — comedy-writing — trung bình
+- [Lời thơ trào phúng trong thơ Nôm Hồ Xuân Hương](https://journal.hcmue.edu.vn/index.php/hcmuejos/article/download/1138/1129) — Lê Văn Hùng, ĐHSP TPHCM 2011 — comedy-writing — trung bình
+- [5 trend chơi chữ](https://vietcetera.com/vn/5-trend-choi-chu-pha-dao-moi-nghia) — vietcetera, không rõ năm — comedy-writing — thấp–trung bình
+- [Biên kịch Khánh Hoàng kể chuyện viết phim hài và kinh dị](https://vietcetera.com/vn/bien-kich-khanh-hoang-ke-chuyen-viet-phim-hai-va-kinh-di) — vietcetera, không rõ năm — story-structure-scripting — trung bình
